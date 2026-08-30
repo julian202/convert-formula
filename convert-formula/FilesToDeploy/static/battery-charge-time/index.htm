@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Battery Charge Time Calculator | Convert Formula</title>
+<meta name="description" content="Estimate battery charge time from capacity in Ah, charger amps, and start/end state of charge. Also solve for the charger current you need.">
+<meta name="keywords" content="battery charge time, Ah, charger amps, state of charge, charging calculator">
+<meta name="author" content="Convert-Formula.com">
+<link rel="canonical" href="https://convert-formula.com/battery-charge-time"/>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Convert Formula">
+<meta property="og:title" content="Battery Charge Time Calculator | Convert Formula">
+<meta property="og:description" content="Estimate battery charge time from capacity in Ah, charger amps, and start/end state of charge.">
+<meta property="og:url" content="https://convert-formula.com/battery-charge-time">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Battery Charge Time Calculator | Convert Formula",
+  "url": "https://convert-formula.com/battery-charge-time",
+  "applicationCategory": "UtilitiesApplication",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-H2GV6PCN36"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-H2GV6PCN36');
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6051400083837233"
+     crossorigin="anonymous"></script>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<div class="w3-sidebar w3-bar-block w3-collapse w3-card w3-animate-left" style="width:205px;" id="mySidebar">
+	<button class="w3-bar-item w3-button w3-large w3-hide-large" onclick="w3_close()">Close &times;</button>
+	<div class="homeTitle"><a href="https://convert-formula.com" style="text-decoration:none;"> Convert-Formula.com</a></div>
+	<hr class="myHr">
+	<div class="related">Related:</div>
+	<a href="https://convert-formula.com/ah-h" class="w3-bar-item w3-button">Ah to hours</a>
+	<a href="https://convert-formula.com/kwh-ah" class="w3-bar-item w3-button">kWh to Ah</a>
+	<a href="https://convert-formula.com" class="w3-bar-item w3-button">Other Conversions</a>
+	<ins class="adsbygoogle"
+     style="display:inline-block;width:200px;height:400px"
+     data-ad-client="ca-pub-6051400083837233"
+     data-ad-slot="6982044386"></ins>
+	<script>
+		 (adsbygoogle = window.adsbygoogle || []).push({});
+	</script>
+</div>
+
+<div class="w3-main" style="margin-left:205px">
+	<div class="w3-teal">
+	  <button class="w3-button w3-teal w3-xlarge w3-hide-large" onclick="w3_open()">&#9776;</button>
+	  <div class="w3-container">
+    	<h1>How to calculate battery charge time</h1>
+	  </div>
+	</div>
+	<div class="w3-container">
+		<div class="mainContent">
+			<div>
+	            <span>Insert battery capacity (Ah), charger current (A), and start/end charge. Click Calculate to obtain charge time.</span>
+			</div>
+			<div>
+	            <div class="divinput"><input size="8" id="ah" type="text" name="Ah"> <span class="units">Ah</span></div>
+            	<div class="divinput"><input size="8" id="amps" type="text" name="A"> <span class="units">A</span></div>
+            	<div class="divinput"><input size="6" id="start" type="text" name="start" value="0"> <span class="units">% start</span></div>
+            	<div class="divinput"><input size="6" id="end" type="text" name="end" value="100"> <span class="units">% end</span></div>
+            	<div class="divinput"><input type="submit" value="Calculate" onclick="convert();"></div>
+            	<div class="divinput"><input size="10" id="hours" type="text" name="hours"> <span class="units">hours</span></div>
+			</div>
+			<div id="hoursLabel"></div>
+			<div>
+            	<span> The formula is hours = Ah &times; (end% &minus; start%) / 100 / A.</span>
+	            <span> For example, a 100 Ah battery from 20% to 80% on a 20 A charger is 100 &times; 0.6 / 20 = 3 hours.</span>
+	            <span> This is the constant-current estimate. Charging the last stretch to 100% on lithium often takes longer because current tapers.</span>
+			</div>
+		</div>
+	</div>
+	<div id="inv" class="w3-teal">
+	  <button class="w3-button w3-teal w3-xlarge w3-hide-large" onclick="w3_open()">&#9776;</button>
+	  <div class="w3-container">
+       	<h1>How to calculate charger amps from charge time</h1>
+	  </div>
+	</div>
+	<div class="w3-container">
+		<div class="mainContent">
+			<div>
+            	<span>Insert battery capacity (Ah), the time you have (hours), and start/end charge. Click Calculate to obtain charger current (A).</span>
+			</div>
+			<div>
+	            <div class="divinput"><input size="8" id="ah2" type="text" name="Ah"> <span class="units">Ah</span></div>
+	            <div class="divinput"><input size="8" id="hours2" type="text" name="hours"> <span class="units">hours</span></div>
+	            <div class="divinput"><input size="6" id="start2" type="text" name="start" value="0"> <span class="units">% start</span></div>
+	            <div class="divinput"><input size="6" id="end2" type="text" name="end" value="100"> <span class="units">% end</span></div>
+	            <div class="divinput"><input type="submit" value="Calculate" onclick="convert2();"></div>
+	            <div class="divinput"><input size="8" id="amps2" type="text" name="A"> <span class="units">A</span></div>
+			</div>
+			<div>
+             	<span> The formula is A = Ah &times; (end% &minus; start%) / 100 / hours.</span>
+            	<span> For example, 100 Ah from 0% to 100% in 5 hours needs 100 / 5 = 20 A.</span>
+			</div>
+		</div>
+	<ins class="adsbygoogle"
+		 style="display:block"
+		 data-ad-client="ca-pub-6051400083837233"
+		 data-ad-slot="3557395571"
+		 data-ad-format="auto"
+		 data-full-width-responsive="true"></ins>
+	<script>
+		 (adsbygoogle = window.adsbygoogle || []).push({});
+	</script>
+	</div>
+	<hr>
+	<div class=feedback><p class=feedback>For questions email: <a href="mailto:convertformula@gmail.com?Subject=Convert-battery-charge-time">convertformula@gmail.com</a></p></div>
+</div>
+
+<script type="text/javascript">
+	function parseNum(id){
+		var a = document.getElementById(id).value;
+		var usedComma = a.indexOf(",") > -1;
+		if (usedComma) a = a.replace(/,/g, ".");
+		return { n: parseFloat(a), usedComma: usedComma };
+	}
+	function showNum(id, value, usedComma){
+		var c = (Math.round(value * 100) / 100).toString();
+		if (usedComma) c = c.replace(/\./g, ",");
+		document.getElementById(id).value = c;
+	}
+	function frac(start, end){
+		return (end - start) / 100;
+	}
+	function convert(){
+		var ah = parseNum("ah");
+		var amps = parseNum("amps");
+		var s = parseNum("start");
+		var e = parseNum("end");
+		var used = ah.usedComma || amps.usedComma || s.usedComma || e.usedComma;
+		var f = frac(s.n, e.n);
+		var label = document.getElementById("hoursLabel");
+		label.textContent = "";
+		if (!isFinite(ah.n) || !isFinite(amps.n) || !isFinite(s.n) || !isFinite(e.n)) return;
+		if (ah.n <= 0 || amps.n <= 0 || f <= 0) return;
+		var hours = (ah.n * f) / amps.n;
+		showNum("hours", hours, used);
+		var totalMin = Math.round(hours * 60);
+		var h = Math.floor(totalMin / 60);
+		var m = totalMin % 60;
+		label.textContent = "About " + h + " hour" + (h === 1 ? "" : "s") + " " + m + " minute" + (m === 1 ? "" : "s") + ".";
+	}
+	function convert2(){
+		var ah = parseNum("ah2");
+		var hours = parseNum("hours2");
+		var s = parseNum("start2");
+		var e = parseNum("end2");
+		var used = ah.usedComma || hours.usedComma || s.usedComma || e.usedComma;
+		var f = frac(s.n, e.n);
+		if (!isFinite(ah.n) || !isFinite(hours.n) || !isFinite(s.n) || !isFinite(e.n)) return;
+		if (ah.n <= 0 || hours.n <= 0 || f <= 0) return;
+		showNum("amps2", (ah.n * f) / hours.n, used);
+	}
+	function w3_open() {
+	  document.getElementById("mySidebar").style.display = "block";
+	  document.getElementById("myOverlay").style.display = "block";
+	}
+	function w3_close() {
+	  document.getElementById("mySidebar").style.display = "none";
+	  document.getElementById("myOverlay").style.display = "none";
+	}
+</script>
+</body>
+</html>
