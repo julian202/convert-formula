@@ -268,7 +268,7 @@
   <p class="home-lead">Free calculators for electrical, battery, mechanical, and a few everyday conversions. Search or pick one below.</p>
   <div class="home-search">
     <input type="text" id="myInput" maxlength="50" placeholder="Search (Ah, Wh, ohms, gears&hellip;)" aria-label="Search converters" autocomplete="off">
-    <button type="button" class="btn" onclick="filterList()">Search</button>
+    <button type="button" class="btn" onclick="searchBtn()">Search</button>
     <button type="button" class="btn btn-reset" onclick="resetBtn()">Reset</button>
   </div>
   <div id="label"></div>
@@ -319,6 +319,14 @@
   <div class="feedback"><p class="feedback">For questions email: <a href="mailto:convertformula@gmail.com?Subject=Convert-formula">convertformula@gmail.com</a></p></div>
 </div>
 <script type="text/javascript">
+function searchBtn(){
+  filterList();
+  var raw = document.getElementById('myInput').value;
+  if (typeof gtag === 'function' && raw.trim()) {
+    gtag('event', 'search', { search_term: raw });
+  }
+}
+
 function resetBtn(){
   var input = document.getElementById('myInput');
   input.value = '';
@@ -377,9 +385,6 @@ function filterList(){
     mail.href = 'mailto:suggestionsfeed@gmail.com?Subject=Convert-formula';
     mail.textContent = 'suggestionsfeed@gmail.com';
     ans.appendChild(mail);
-  }
-  if (typeof gtag === 'function' && filter) {
-    gtag('event', 'search', { search_term: raw });
   }
 }
 
