@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Health Insurance Plan Comparison Calculator | Convert Formula</title>
+<meta name="description" content="Compare two health insurance plans by annual premium, deductible, coinsurance, and out-of-pocket maximum. See total costs, savings, and break-even spending.">
+<link rel="canonical" href="https://convert-formula.com/health-insurance-plan-comparison">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Convert Formula">
+<meta property="og:title" content="Health Insurance Plan Comparison Calculator">
+<meta property="og:description" content="See which plan costs less at different levels of medical spending, including premiums and out-of-pocket costs.">
+<meta property="og:url" content="https://convert-formula.com/health-insurance-plan-comparison">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/static/health-insurance-plan-comparison/styles.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Health Insurance Plan Comparison Calculator","url":"https://convert-formula.com/health-insurance-plan-comparison","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-H2GV6PCN36"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-H2GV6PCN36');
+</script>
+<script defer src="/static/health-insurance-plan-comparison/calculator.js"></script>
+</head>
+<body>
+<header><nav aria-label="Site"><a class="brand" href="/">Convert-Formula.com</a><a href="/deductible-coinsurance">Single-bill calculator <span aria-hidden="true">→</span></a></nav></header>
+<main>
+  <div class="intro"><p class="eyebrow">HEALTH INSURANCE · ANNUAL COSTS</p>
+    <h1>Health Insurance Plan<br class="desktop-break"> Comparison Calculator</h1>
+    <p class="lead">A lower premium doesn’t always mean a lower total cost. Compare two plans and see how the numbers change as your medical expenses grow.</p>
+  </div>
+  <p class="scope">For one person, starting a full plan year. Estimates assume covered, in-network care subject to the deductible and one coinsurance rate. All amounts are in US dollars.</p>
+  <form id="comparison-form">
+    <div class="plan-grid">
+      <fieldset class="plan-a"><legend><span class="badge">A</span> Plan A</legend><p class="plan-hint">Example: lower premium, higher deductible</p>
+        <label for="a-premium">Monthly premium you pay <span>($)</span></label><input id="a-premium" type="number" inputmode="decimal" min="0" max="10000000" step="0.01" value="250" required>
+        <label for="a-deductible">Annual deductible <span>($)</span></label><input id="a-deductible" type="number" inputmode="decimal" min="0" max="10000000" step="0.01" value="3000" required>
+        <label for="a-coinsurance">Coinsurance you pay <span>(%)</span></label><input id="a-coinsurance" type="number" inputmode="decimal" min="0" max="100" step="0.01" value="20" required>
+        <label for="a-maximum">Out-of-pocket maximum <span>($ / year)</span></label><input id="a-maximum" type="number" inputmode="decimal" min="0" max="10000000" step="0.01" value="7000" required>
+      </fieldset>
+      <fieldset class="plan-b"><legend><span class="badge">B</span> Plan B</legend><p class="plan-hint">Example: higher premium, lower deductible</p>
+        <label for="b-premium">Monthly premium you pay <span>($)</span></label><input id="b-premium" type="number" inputmode="decimal" min="0" max="10000000" step="0.01" value="400" required>
+        <label for="b-deductible">Annual deductible <span>($)</span></label><input id="b-deductible" type="number" inputmode="decimal" min="0" max="10000000" step="0.01" value="1000" required>
+        <label for="b-coinsurance">Coinsurance you pay <span>(%)</span></label><input id="b-coinsurance" type="number" inputmode="decimal" min="0" max="100" step="0.01" value="10" required>
+        <label for="b-maximum">Out-of-pocket maximum <span>($ / year)</span></label><input id="b-maximum" type="number" inputmode="decimal" min="0" max="10000000" step="0.01" value="4000" required>
+      </fieldset>
+    </div>
+    <div class="expense-box"><div><label for="expenses">Expected annual covered medical expenses ($)</label><p id="expense-help">Enter the total negotiated / allowed charges before insurance pays, not just your share. Use the same expense estimate for both plans.</p></div><input id="expenses" aria-describedby="expense-help" type="number" inputmode="decimal" min="0" max="10000000" step="0.01" value="10000" required></div>
+    <div class="actions"><button type="submit">Compare plans <span aria-hidden="true">→</span></button><button type="button" class="secondary" id="example-button">Reset to example</button><span class="small">Example values are prefilled. Replace them with your plan details.</span></div>
+  </form>
+  <p id="error" role="alert"></p>
+  <noscript><p class="scope">Enable JavaScript to use the calculator. The formula and assumptions are explained below.</p></noscript>
+  <section id="results" hidden aria-labelledby="results-heading">
+    <div class="section-heading"><p class="eyebrow">YOUR COMPARISON</p><h2 id="results-heading">Estimated annual cost</h2><p id="result-summary" role="status"></p></div>
+    <div class="total-grid"><div class="total a"><span>Plan A · premiums + medical costs</span><strong id="a-total"></strong></div><div class="total b"><span>Plan B · premiums + medical costs</span><strong id="b-total"></strong></div></div>
+    <div class="chart-card"><h3>What if your medical expenses change?</h3><p>Annual cost includes your premiums. Drag the slider to explore a different expense level.</p>
+      <div class="chart-legend"><span><i class="line-a"></i>Plan A</span><span><i class="line-b"></i>Plan B</span></div>
+      <svg id="cost-chart" viewBox="0 0 760 320" role="img" aria-labelledby="chart-title chart-desc"></svg>
+      <label class="slider-label" for="expense-slider">Annual covered medical expenses <output id="scenario-value" for="expense-slider"></output></label>
+      <input id="expense-slider" type="range" min="0" max="20000" step="0.01" value="10000">
+      <div class="slider-ends"><span>$0</span><span id="slider-max"></span></div>
+    </div>
+    <div class="table-wrap"><table><caption>Annual cost breakdown at the selected expense level</caption><thead><tr><th scope="col">Your costs</th><th scope="col">Plan A</th><th scope="col">Plan B</th></tr></thead><tbody>
+      <tr><th scope="row">Premiums (12 months)</th><td id="a-premium-cost"></td><td id="b-premium-cost"></td></tr>
+      <tr><th scope="row">Toward deductible</th><td id="a-deductible-cost"></td><td id="b-deductible-cost"></td></tr>
+      <tr><th scope="row">Coinsurance after deductible</th><td id="a-coinsurance-cost"></td><td id="b-coinsurance-cost"></td></tr>
+      <tr class="subtotal"><th scope="row">Medical out-of-pocket subtotal</th><td id="a-medical-cost"></td><td id="b-medical-cost"></td></tr>
+      <tr><th scope="row">Annual cost ceiling*<small>12 premiums + out-of-pocket maximum</small></th><td id="a-ceiling"></td><td id="b-ceiling"></td></tr>
+    </tbody></table></div>
+    <p class="small">*For covered, in-network care. Premiums sit outside the out-of-pocket maximum. Excluded expenses can take your actual total above this ceiling.</p>
+    <div class="break-even"><h3>When does the cheaper plan change?</h3><p id="break-even"></p><ul id="spending-ranges"></ul><p class="small">Ranges describe annual covered expenses, not your payments. At a shared range boundary, the plans cost the same. These ranges cover expense levels beyond the graph too.</p></div>
+  </section>
+  <section class="explanation" aria-labelledby="how-heading"><h2 id="how-heading">How the comparison works</h2><p>For each plan, we add 12 monthly premiums to your estimated share of covered medical expenses. You pay the deductible first, then your coinsurance percentage until the out-of-pocket maximum is reached.</p>
+    <div class="formula">Medical cost = min(out-of-pocket maximum, min(expenses, deductible) + coinsurance × max(0, expenses − deductible))<br><br>Annual total = 12 × monthly premium + medical cost</div>
+    <p>Use coinsurance as a decimal in the formula: 20% = 0.20. With the example plans and $10,000 in expenses, Plan A costs $7,400 for the year and Plan B costs $6,700. They cost the same at $3,000 in covered expenses.</p>
+    <h3>What this estimate includes</h3><p>Use the premium you personally pay after employer contributions or premium assistance. The model starts with no deductible or out-of-pocket spending already accumulated. It assumes the same allowed charges and coverage for both plans.</p>
+    <h3>What can change your actual cost?</h3><p>Copays, services covered before the deductible (including qualifying preventive care), separate prescription deductibles, family deductible rules, different networks or negotiated prices, and employer HSA/HRA contributions are not modeled. Out-of-network and noncovered bills are excluded. Compare your plan documents and benefits as well as these estimates.</p>
+    <h3>Does the out-of-pocket maximum include premiums?</h3><p>No. Premiums are added separately here. The maximum caps eligible medical cost-sharing, so even after reaching it you continue paying premiums.</p>
+    <h3>Is a high-deductible plan always cheaper?</h3><p>No. A lower premium may save money at low spending levels, while a lower deductible or maximum may help at higher spending levels. The graph and equal-cost ranges show the tradeoff for the two plans you enter.</p>
+    <p class="sources">Sources: <a href="https://www.healthcare.gov/choose-a-plan/your-total-costs/">HealthCare.gov: total health care costs</a>, <a href="https://www.healthcare.gov/glossary/allowed-amount/">allowed amounts</a>, and <a href="https://www.healthcare.gov/glossary/out-of-pocket-maximum-limit/">out-of-pocket limits</a>. Reviewed September 6, 2026.</p>
+  </section>
+  <aside class="related"><h2>Estimating one medical bill?</h2><p>Use the <a href="/deductible-coinsurance">Deductible and Coinsurance Calculator</a> to estimate your share of a single bill.</p></aside>
+</main>
+<footer><a href="/">All calculators</a><span>Convert-Formula.com</span></footer>
+</body>
+</html>

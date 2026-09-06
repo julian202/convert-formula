@@ -305,6 +305,12 @@ handlers:
   mime_type: text/html; charset=UTF-8
   secure: always
   
+- url: /health-insurance-plan-comparison/?
+  static_files: static/health-insurance-plan-comparison/index.htm
+  upload: static/health-insurance-plan-comparison/index.htm
+  mime_type: text/html; charset=UTF-8
+  secure: always
+
 - url: /deductible-coinsurance(.*)
   static_files: static/deductible-coinsurance/index.htm
   upload: static/deductible-coinsurance/index.htm
