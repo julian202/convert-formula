@@ -69,8 +69,9 @@ In your html page, add the snippet and call gtag_report_conversion when someone 
 .calculator-fields {display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 20px;margin:16px 0}
 .calculator-field label {display:block}
 .calculator-field input {display:block;width:170px;max-width:100%;margin:8px 0 0}
-.calculator-actions {display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
-.calculator-actions input {margin:0}
+.calculator-actions {display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px 20px;margin:12px 0}
+.calculator-actions > input {margin:0}
+.calculator-actions .calculator-field {flex:0 1 170px}
 .section-title {font-size:28px}
 .sidebar-overlay {display:none;position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:2}
 #mySidebar {z-index:3}
@@ -118,13 +119,11 @@ In your html page, add the snippet and call gtag_report_conversion when someone 
         </div>
         <div class="calculator-actions">
           <input type="submit" value="Calculate &rArr;">
-          <input type="button" value="Clear All Values" class="w3-button" onclick="ClearAll()">
-        </div>
-        <div class="calculator-fields">
           <div class="calculator-field">
             <label for="Owed" class="units">Amount owed ($)</label>
             <input size="8" id="Owed" class="result" type="text" readonly aria-live="polite">
           </div>
+          <input type="button" value="Clear All Values" class="w3-button" onclick="ClearAll()">
         </div>
       </form>
     </div>
