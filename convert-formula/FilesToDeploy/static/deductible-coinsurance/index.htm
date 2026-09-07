@@ -66,20 +66,29 @@ In your html page, add the snippet and call gtag_report_conversion when someone 
 </script>	
 <link rel="stylesheet" href="../stylesV3.css">
 <style>
-.calculator-fields {display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 20px;margin:16px 0}
-.calculator-field label {display:block}
-.calculator-field input {display:block;width:170px;max-width:100%;margin:8px 0 0}
-.calculator-actions {display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px 20px;margin:12px 0}
-.calculator-actions > input {margin:0}
-.calculator-actions .calculator-field {flex:0 1 170px}
+.insurance-calculator {font-size:20.8px;line-height:normal;margin:16px 0}
+.insurance-calculator div {margin:10px}
+.insurance-calculator input {text-align:center;font-size:1.1em;margin:0;padding:6px;color:#000}
+.insurance-calculator input[type="text"] {border:2px inset #767676;border-radius:0;background:#fff}
+.insurance-calculator .inputDiv {display:inline-block;margin:4px 0 0}
+.insurance-calculator .lightGrayDiv {display:flex;align-items:flex-end;gap:5px;width:fit-content;max-width:calc(100% - 20px);background:#ededed;border-radius:6px;padding:0 17px 14px;text-align:center}
+.insurance-calculator .inputDiv {flex:0 1 166px;min-width:0}
+.insurance-calculator .inputDiv input {width:100%}
+.insurance-calculator .calculateBtnDiv,.insurance-calculator .clearBtn {flex-shrink:0}
+.insurance-calculator .calculateBtnDiv,.insurance-calculator .clearBtn {margin-bottom:5px}
+@media (max-width:600px) {.insurance-calculator .lightGrayDiv {flex-wrap:wrap}}
+.insurance-calculator .calculateBtnDiv {display:inline-block;margin:0 0 5px}
+.insurance-calculator .calculateBtn {border-radius:5px;border:1px solid #767676;margin-top:5px;font-size:1.15em;background:#c2d4e4;cursor:pointer}
+.insurance-calculator .clearBtn {border-radius:5px;border:1px solid #767676;background:#c2d4e4;font-size:1em;cursor:pointer}
+.insurance-calculator .calculateBtn:hover,.insurance-calculator .clearBtn:hover {background:#c2d4e4}
+.insurance-calculator .thinTopMargin {margin-top:0}
+.insurance-calculator .thinMarginDiv {margin:5px}
+.insurance-calculator .thinLabelDiv {margin:4px 0 0}
 .section-title {font-size:28px}
 .sidebar-overlay {display:none;position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:2}
 #mySidebar {z-index:3}
 @media (min-width:993px) {.sidebar-overlay {display:none!important}}
-@media (max-width:600px) {
-  .calculator-field {flex:1 1 100%}
-  .calculator-field input {width:100%}
-}
+
 </style>
 </head>
 <body>
@@ -102,29 +111,50 @@ In your html page, add the snippet and call gtag_report_conversion when someone 
   <div class="w3-container">
     <div class="mainContent">
       <div>Enter the fee, remaining deductible and coinsurance percentage, then click Calculate to obtain the amount owed.</div>
-      <form onsubmit="CalcOwed('Fee','Deductible','Coinsurance','Owed',function(a,b,c){if(b>a){b=a;}return b+(c/100)*(a-b)});return false;">
-        <div class="calculator-fields">
-          <div class="calculator-field">
-            <label for="Fee">Fee ($)</label>
-            <input size="8" id="Fee" name="Fee" inputmode="decimal" type="text">
-          </div>
-          <div class="calculator-field">
-            <label for="Deductible">Remaining deductible ($)</label>
-            <input size="8" id="Deductible" name="Deductible" inputmode="decimal" type="text">
-          </div>
-          <div class="calculator-field">
-            <label for="Coinsurance">Coinsurance (%)</label>
-            <input size="8" id="Coinsurance" name="Coinsurance" inputmode="decimal" type="text">
-          </div>
-        </div>
-        <div class="calculator-actions">
-          <input type="submit" value="Calculate &rArr;">
-          <div class="calculator-field">
-            <label for="Owed" class="units">Amount owed ($)</label>
-            <input size="8" id="Owed" class="result" type="text" readonly aria-live="polite">
-          </div>
-          <input type="button" value="Clear All Values" class="w3-button" onclick="ClearAll()">
-        </div>
+      <form class="insurance-calculator" onsubmit="CalcOwed('Fee','Deductible','Coinsurance','Owed',function(a,b,c){return Math.min(a,b)+(c/100)*(a-Math.min(a,b))});return false;">
+<div class="thinTopMargin">
+		<div class="lightGrayDiv">
+			<div class="inputDiv">
+				<div class="thinLabelDiv">
+					<label for="Fee">Fee</label>
+				</div>
+				<div class="thinMarginDiv">
+					<input size="8" id="Fee" inputmode="decimal" onfocus="ClearId('Fee')" type="text">
+				</div>
+			</div>
+			<div class="inputDiv">
+				<div class="thinLabelDiv">
+					Remaining
+				</div>
+				<div class="thinLabelDiv">
+					<label for="Deductible">Deductible</label>
+				</div>
+				<div class="thinMarginDiv">
+					<input size="8" id="Deductible" inputmode="decimal" onfocus="ClearId('Deductible')" type="text">
+				</div>
+			</div>
+			<div class="inputDiv">
+				<div class="thinLabelDiv">
+					<label for="Coinsurance">Coinsurance %</label>
+				</div>
+				<div class="thinMarginDiv">
+					<input size="8" id="Coinsurance" inputmode="decimal" onfocus="ClearId('Coinsurance')" type="text">
+				</div>
+			</div>
+			<div class="calculateBtnDiv">
+				<input type="submit" value="Calculate &rArr;" class="calculateBtn">
+			</div>
+			<div class="inputDiv">
+				<div class="thinMarginDiv">
+					<label for="Owed">Amount Owed</label>
+				</div>
+				<div class="thinMarginDiv">
+					<input size="8" id="Owed" type="text" readonly>
+				</div>
+			</div>
+			<input type="button" value="Clear All Values" class="clearBtn" onclick="ClearAll()">
+		</div>
+	</div>
       </form>
     </div>
   </div>
