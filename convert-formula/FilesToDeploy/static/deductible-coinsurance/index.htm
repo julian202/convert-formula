@@ -64,165 +64,85 @@ In your html page, add the snippet and call gtag_report_conversion when someone 
 	}
 	*/
 </script>	
+<link rel="stylesheet" href="../stylesV3.css">
 <style>
-body {
-	text-align:center; /*this is need to center tables in internet explorer.*/
-	font-size:1.3em;
-	font-family: Arial, "Times New Roman", Georgia, Serif;
+.calculator-fields {display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 20px;margin:16px 0}
+.calculator-field label {display:block}
+.calculator-field input {display:block;width:170px;max-width:100%;margin:8px 0 0}
+.calculator-actions {display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.calculator-actions input {margin:0}
+.section-title {font-size:28px}
+.sidebar-overlay {display:none;position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:2}
+#mySidebar {z-index:3}
+@media (min-width:993px) {.sidebar-overlay {display:none!important}}
+@media (max-width:600px) {
+  .calculator-field {flex:1 1 100%}
+  .calculator-field input {width:100%}
 }
-div {
-	margin: 10px;
-}
-td{
-	padding: 3px;
-}
-table, th, td {
-  border: 1px solid black;
-}
-img {
-	vertical-align:middle;
-	margin-left: 5px;
-	margin-right: 5px;
-}
-input{
-	text-align:center;
-	font-size:1.1em;
-	margin-left: 0px;
-	margin-right: 0px;
-	padding: 6px;
-}
-.inputDiv{
-	display: inline-block;
-	margin: 4px 0px 0px 0px;
-}
-.lightGrayDiv{
-	display: inline-block;
-	background-color: #ededed;
-	border-radius: 6px;
-	padding-left: 17px;
-	padding-right: 17px;
-	padding-bottom: 14px;
-}
-.calcTitleDiv{
-	margin-bottom: 0px;
-}
-.calculateBtnDiv{
-	display: inline-block;
-	margin: 0px;
-}
-.calculateBtn{
-	border-radius: 5px;
-    border-width: thin;
-	margin-top: 5px;
-	font-size: 1.15em;
-	background-color: #c2d4e4;
-}
-.clearBtn{
-	border-radius: 5px;
-    border-width: thin;
-	background-color: #c2d4e4;
-	font-size: 1.0em;
-}
-.thinTopMargin{
-	margin-top: 0px;
-}
-.thinMarginDiv{
-	margin: 5px;
-}
-.thinLabelDiv{
-	margin: 4px 0px 0px 0px; 
-}
-.margin2{
-	margin: 23px; 
-}
-.margin3{
-	margin: 15px; 
-}
-
-.boxeddiv{
-	border-color: lightgrey;
-	border-style: solid;
-
-    border-radius: 15px;
-	padding-top: 3px;
-	margin-bottom: 15px;
-}
-
-.clearValues{
-	font-size:0.8em;
-	margin-top: 3px;
-}
-.header {margin-right: 40px; margin-top: 10px;margin-bottom: 0px;text-align:right; }
-.feedback{font-size:0.8em;margin: 15px;}
-.ad {margin: 40px;}
 </style>
 </head>
 <body>
-<div class="boxeddiv">
-	<div>
-		<h2 class="upper"><span>Deductible and Coinsurance Calculator</span></h2>	
-	</div>
-	<div style="margin-bottom:13px">
-		In the boxes below, enter the "Fee", the "Remaining Deductible" and the "Coinsurance" and click on the "Calculate" button to obtain the owed amount.
-	</div>	
-	<div style="margin-bottom:13px">
-	</div>	
-	<div class="thinTopMargin">
-		<div class="lightGrayDiv">
-			<div class="inputDiv">
-				<div class="thinLabelDiv">	
-					<label for="Fee">Fee</label>
-				</div>
-				<div class="thinMarginDiv">	
-					<input size="8" id="Fee" onfocus="ClearId('Fee')" type="text">	
-				</div>		
-			</div>		
-			<div class="inputDiv">
-				<div class="thinLabelDiv">	
-					Remaining
-				</div>
-				<div class="thinLabelDiv">	
-					<label for="Deductible">Deductible</label>
-				</div>
-				<div class="thinMarginDiv">	
-					<input size="8" id="Deductible" onfocus="ClearId('Deductible')" type="text">	
-				</div>		
-			</div>
-			<div class="inputDiv">
-				<div class="thinLabelDiv">	
-					<label for="Coinsurance">Coinsurance %</label>
-				</div>
-				<div class="thinMarginDiv">	
-					<input size="8" id="Coinsurance" onfocus="ClearId('Coinsurance')" type="text">	
-				</div>		
-			</div>
-			<div class="calculateBtnDiv">
-				<input type="submit" value="Calculate &rArr;" class="calculateBtn" onclick="CalcOwed('Fee','Deductible','Coinsurance','Owed',
-				function(a,b,c){
-				if(b>a){
-					b=a;
-				}
-				return (b+(c/100)*(a-b))})">		
-			</div>
-			<div class="inputDiv">
-				<div class="thinMarginDiv">	
-					<label for="Owed">Amount Owed</label>
-				</div>
-				<div class="thinMarginDiv">	
-					<input size="8" id="Owed" type="text" readonly>	
-				</div>		
-			</div>
-			<input type="submit" value="Clear All Values" class="clearBtn" onclick="ClearAll()">
-		</div>		
-	</div>	
-	<p style="margin:20px auto;max-width:720px;font-size:0.95em">Comparing insurance plans? <a href="/health-insurance-plan-comparison">Estimate your total annual cost with the Health Insurance Plan Comparison Calculator</a>.</p>
-	For example, if Fee = $2000, Remaining Deductible = $1000, and Coinsurance = 20%, then the owed amount is $1000 + 20% of ($2000-$1000) which is $1200.
-<div>
-	<p  class="feedback"><a href="https://convert-formula.com/">Click here for other conversions</a>.<span> If you have any suggestions please let us know at: <a target="top" href="mailto:suggestionsfeed@gmail.com?Subject=Convert-kwh-hp">suggestionsfeed@gmail.com</a> </span></p>
-</div>
-</div>
-<div class="ad">
-</div>
+<nav class="w3-sidebar w3-bar-block w3-collapse w3-card w3-animate-left" style="width:205px" id="mySidebar" aria-label="Related calculators">
+  <button class="w3-bar-item w3-button w3-large w3-hide-large" type="button" onclick="w3_close()">Close &times;</button>
+  <div class="homeTitle"><a href="/" style="text-decoration:none;color:#009688">Convert-Formula.com</a></div>
+  <hr class="myHr">
+  <div class="related">Related:</div>
+  <a href="/health-insurance-plan-comparison" class="w3-bar-item w3-button">Health Insurance Plan Comparison</a>
+  <a href="/" class="w3-bar-item w3-button">Other Conversions</a>
+</nav>
+<div id="myOverlay" class="sidebar-overlay" onclick="w3_close()" aria-hidden="true"></div>
+<main class="w3-main" style="margin-left:205px">
+  <header class="w3-teal">
+    <button id="menuButton" class="w3-button w3-teal w3-xlarge w3-hide-large" type="button" onclick="w3_open()" aria-label="Open navigation" aria-controls="mySidebar" aria-expanded="false">&#9776;</button>
+    <div class="w3-container">
+      <h1>Deductible and Coinsurance Calculator</h1>
+    </div>
+  </header>
+  <div class="w3-container">
+    <div class="mainContent">
+      <div>Enter the fee, remaining deductible and coinsurance percentage, then click Calculate to obtain the amount owed.</div>
+      <form onsubmit="CalcOwed('Fee','Deductible','Coinsurance','Owed',function(a,b,c){if(b>a){b=a;}return b+(c/100)*(a-b)});return false;">
+        <div class="calculator-fields">
+          <div class="calculator-field">
+            <label for="Fee">Fee ($)</label>
+            <input size="8" id="Fee" name="Fee" inputmode="decimal" type="text">
+          </div>
+          <div class="calculator-field">
+            <label for="Deductible">Remaining deductible ($)</label>
+            <input size="8" id="Deductible" name="Deductible" inputmode="decimal" type="text">
+          </div>
+          <div class="calculator-field">
+            <label for="Coinsurance">Coinsurance (%)</label>
+            <input size="8" id="Coinsurance" name="Coinsurance" inputmode="decimal" type="text">
+          </div>
+        </div>
+        <div class="calculator-actions">
+          <input type="submit" value="Calculate &rArr;">
+          <input type="button" value="Clear All Values" class="w3-button" onclick="ClearAll()">
+        </div>
+        <div class="calculator-fields">
+          <div class="calculator-field">
+            <label for="Owed" class="units">Amount owed ($)</label>
+            <input size="8" id="Owed" class="result" type="text" readonly aria-live="polite">
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+  <section aria-labelledby="exampleTitle">
+    <div class="w3-teal">
+      <div class="w3-container"><h2 id="exampleTitle" class="section-title">Calculation example</h2></div>
+    </div>
+    <div class="w3-container">
+      <div class="mainContent">
+        <p>For example, if Fee = $2000, Remaining Deductible = $1000, and Coinsurance = 20%, then the owed amount is $1000 + 20% of ($2000-$1000) which is $1200.</p>
+        <p>Comparing insurance plans? <a href="/health-insurance-plan-comparison">Estimate your total annual cost with the Health Insurance Plan Comparison Calculator</a>.</p>
+      </div>
+    </div>
+  </section>
+  <hr>
+  <footer class="feedback"><p>For questions email: <a href="mailto:suggestionsfeed@gmail.com?Subject=Deductible-and-Coinsurance">suggestionsfeed@gmail.com</a></p></footer>
+</main>
 <script  type="text/javascript">
 
 
@@ -331,6 +251,22 @@ function Clear3Ids(idOnFocus,id2,id3){
 	}
 }
 	
+function w3_open() {
+  document.getElementById('mySidebar').style.display = 'block';
+  document.getElementById('myOverlay').style.display = 'block';
+  document.getElementById('menuButton').setAttribute('aria-expanded', 'true');
+}
+function w3_close() {
+  document.getElementById('mySidebar').style.display = 'none';
+  document.getElementById('myOverlay').style.display = 'none';
+  document.getElementById('menuButton').setAttribute('aria-expanded', 'false');
+  document.getElementById('menuButton').focus();
+}
+document.addEventListener('keydown', function(event) {
+  if (event.key === 'Escape' && document.getElementById('menuButton').getAttribute('aria-expanded') === 'true') {
+    w3_close();
+  }
+});
 </script>
 </body>
 </html>
