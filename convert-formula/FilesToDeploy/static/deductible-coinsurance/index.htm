@@ -66,19 +66,18 @@ In your html page, add the snippet and call gtag_report_conversion when someone 
 </script>	
 <link rel="stylesheet" href="../stylesV3.css">
 <style>
-.insurance-calculator {font-size:20.8px;line-height:normal;margin:16px 0;overflow-x:auto}
+.insurance-calculator {font-size:20.8px;line-height:normal;margin:16px 0}
 .insurance-calculator div {margin:10px}
 .insurance-calculator input {text-align:center;font-size:1.1em;margin:0;padding:6px;color:#000}
 .insurance-calculator input[type="text"] {background:#fff}
 .insurance-calculator input::placeholder {color:#999;opacity:1}
 .insurance-calculator input:focus::placeholder {color:transparent}
 .insurance-calculator .inputDiv {display:inline-block;margin:4px 0 0}
-.insurance-calculator .lightGrayDiv {display:flex;align-items:flex-end;gap:5px;width:fit-content;background:#ededed;border-radius:6px;padding:0 17px 14px;text-align:center}
+.insurance-calculator .lightGrayDiv {display:flex;flex-wrap:wrap;align-items:flex-end;gap:5px;width:fit-content;max-width:calc(100% - 20px);background:#ededed;border-radius:6px;padding:0 17px 14px;text-align:center}
 .insurance-calculator .inputDiv {flex:0 0 auto}
 .insurance-calculator .inputDiv input {width:auto}
 .insurance-calculator .calculateBtnDiv,.insurance-calculator .clearBtn {flex-shrink:0}
 .insurance-calculator .calculateBtnDiv,.insurance-calculator .clearBtn {margin-bottom:5px}
-@media (max-width:600px) {.insurance-calculator .lightGrayDiv {flex-wrap:wrap}}
 .insurance-calculator .calculateBtnDiv {display:inline-block;margin:0 0 5px}
 .insurance-calculator .calculateBtn {border-radius:5px;border:1px solid #767676;margin-top:5px;font-size:1.15em;background:#c2d4e4;cursor:pointer}
 .insurance-calculator .clearBtn {border-radius:5px;border:1px solid #767676;background:#c2d4e4;font-size:1em;cursor:pointer}
