@@ -70,6 +70,8 @@ In your html page, add the snippet and call gtag_report_conversion when someone 
 .insurance-calculator div {margin:10px}
 .insurance-calculator input {text-align:center;font-size:1.1em;margin:0;padding:6px;color:#000}
 .insurance-calculator input[type="text"] {background:#fff}
+.insurance-calculator input::placeholder {color:#999;opacity:1}
+.insurance-calculator input:focus::placeholder {color:transparent}
 .insurance-calculator .inputDiv {display:inline-block;margin:4px 0 0}
 .insurance-calculator .lightGrayDiv {display:flex;align-items:flex-end;gap:5px;width:fit-content;max-width:calc(100% - 20px);background:#ededed;border-radius:6px;padding:0 17px 14px;text-align:center}
 .insurance-calculator .inputDiv {flex:0 1 166px;min-width:0}
@@ -119,7 +121,7 @@ In your html page, add the snippet and call gtag_report_conversion when someone 
 					<label for="Fee">Fee</label>
 				</div>
 				<div class="thinMarginDiv">
-					<input size="8" id="Fee" inputmode="decimal" onfocus="ClearId('Fee')" type="text">
+					<input size="8" id="Fee" placeholder="Enter $" inputmode="decimal" onfocus="ClearId('Fee')" type="text">
 				</div>
 			</div>
 			<div class="inputDiv">
@@ -130,7 +132,7 @@ In your html page, add the snippet and call gtag_report_conversion when someone 
 					<label for="Deductible">Deductible</label>
 				</div>
 				<div class="thinMarginDiv">
-					<input size="8" id="Deductible" inputmode="decimal" onfocus="ClearId('Deductible')" type="text">
+					<input size="8" id="Deductible" placeholder="Enter $" inputmode="decimal" onfocus="ClearId('Deductible')" type="text">
 				</div>
 			</div>
 			<div class="inputDiv">
