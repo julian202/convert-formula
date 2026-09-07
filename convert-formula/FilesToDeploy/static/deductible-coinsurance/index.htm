@@ -86,7 +86,7 @@ In your html page, add the snippet and call gtag_report_conversion when someone 
 .insurance-calculator .thinTopMargin {margin-top:0}
 .insurance-calculator .thinMarginDiv {margin:5px}
 .insurance-calculator .thinLabelDiv {margin:4px 0 0}
-.section-title {font-size:28px}
+.section-title {text-decoration:underline}
 .sidebar-overlay {display:none;position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:2}
 #mySidebar {z-index:3}
 @media (min-width:993px) {.sidebar-overlay {display:none!important}}
@@ -140,7 +140,7 @@ In your html page, add the snippet and call gtag_report_conversion when someone 
 					<label for="Coinsurance">Coinsurance %</label>
 				</div>
 				<div class="thinMarginDiv">
-					<input size="8" id="Coinsurance" inputmode="decimal" onfocus="ClearId('Coinsurance')" type="text">
+					<input size="8" id="Coinsurance" placeholder="Enter %" inputmode="decimal" onfocus="ClearId('Coinsurance')" type="text">
 				</div>
 			</div>
 			<div class="calculateBtnDiv">
@@ -161,11 +161,9 @@ In your html page, add the snippet and call gtag_report_conversion when someone 
     </div>
   </div>
   <section aria-labelledby="exampleTitle">
-    <div class="w3-teal">
-      <div class="w3-container"><h2 id="exampleTitle" class="section-title">Calculation example</h2></div>
-    </div>
     <div class="w3-container">
       <div class="mainContent">
+        <p id="exampleTitle" class="section-title">Calculation example</p>
         <p>For example, if Fee = $2000, Remaining Deductible = $1000, and Coinsurance = 20%, then the owed amount is $1000 + 20% of ($2000-$1000) which is $1200.</p>
         <p>Comparing insurance plans? <a href="/health-insurance-plan-comparison">Estimate your total annual cost with the Health Insurance Plan Comparison Calculator</a>.</p>
       </div>
