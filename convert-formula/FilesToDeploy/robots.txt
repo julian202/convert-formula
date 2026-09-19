@@ -1,5 +1,19 @@
 User-agent: *
+# Keep duplicate HTML and other non-rendering files under /static/ blocked.
 Disallow: /static/
+# Allow rendering assets, including URLs with cache-version query strings.
+Allow: /static/*.css$
+Allow: /static/*.css?
+Allow: /static/*.js$
+Allow: /static/*.js?
+Allow: /static/*.svg$
+Allow: /static/*.svg?
+Allow: /static/*.png$
+Allow: /static/*.png?
+Allow: /static/*.jpg$
+Allow: /static/*.jpg?
+Allow: /static/*.ico$
+Allow: /static/*.ico?
 Disallow: /highlight-classes-in-css
 
 Sitemap: https://convert-formula.com/sitemap.xml
