@@ -1,0 +1,10 @@
+{
+  "name": "convert-formula",
+  "private": true,
+  "scripts": {
+    "start": "node server.cjs"
+  },
+  "engines": {
+    "node": "22.x"
+  }
+}
