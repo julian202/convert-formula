@@ -93,6 +93,7 @@ In your html page, add the snippet and call gtag_report_conversion when someone 
 @media (min-width:993px) {.sidebar-overlay {display:none!important}}
 
 </style>
+<script defer src="/static/sidebar-ads.js"></script>
 </head>
 <body>
 <nav class="w3-sidebar w3-bar-block w3-collapse w3-card w3-animate-left" style="width:205px" id="mySidebar" aria-label="Related calculators">
@@ -103,13 +104,12 @@ In your html page, add the snippet and call gtag_report_conversion when someone 
   <a href="/health-insurance-plan-comparison" class="w3-bar-item w3-button">Health Insurance Plan Comparison</a>
   <a href="/" class="w3-bar-item w3-button">Other Conversions</a>
   <!-- Convert-Formula-Vertical-Multiplex -->
-  <ins class="adsbygoogle"
-     style="display:inline-block;width:200px;height:400px"
-     data-ad-client="ca-pub-6051400083837233"
-     data-ad-slot="6982044386"></ins>
-	<script>
-		 (adsbygoogle = window.adsbygoogle || []).push({});
-	</script>
+  <template data-sidebar-ad>
+    <ins class="adsbygoogle"
+      style="display:inline-block;width:200px;height:400px"
+      data-ad-client="ca-pub-6051400083837233"
+      data-ad-slot="6982044386"></ins>
+  </template>
 </nav>
 <div id="myOverlay" class="sidebar-overlay" onclick="w3_close()" aria-hidden="true"></div>
 <main class="w3-main" style="margin-left:205px">
