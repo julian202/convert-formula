@@ -45,5 +45,6 @@
   "/reserve-capacity-amp-hours": "static/reserve-capacity-amp-hours/index.htm",
   "/health-insurance-plan-comparison": "static/health-insurance-plan-comparison/index.htm",
   "/deductible-coinsurance": "static/deductible-coinsurance/index.htm",
-  "/": "index.htm"
+  "/": "index.htm",
+  "/about": "static/about/index.htm"
 }

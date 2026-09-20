@@ -411,6 +411,13 @@ handlers:
   secure: always
   redirect_http_response_code: 301
   
+- url: /about$
+  static_files: static/about/index.htm
+  upload: static/about/index.htm
+  mime_type: text/html; charset=UTF-8
+  secure: always
+  redirect_http_response_code: 301
+
 - url: /$
   static_files: index.htm
   upload: index.htm

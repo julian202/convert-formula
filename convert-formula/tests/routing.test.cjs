@@ -60,12 +60,12 @@ after(async () => {
 
 const request = (url, options = {}) => fetch(origin + url, { redirect: 'manual', ...options });
 
-test('all 47 sitemap pages retain exact static handlers and matching canonicals', async () => {
+test('all 48 sitemap pages retain exact static handlers and matching canonicals', async () => {
   const sitemap = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
   const sitemapPaths = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(match => new URL(match[1]).pathname);
-  assert.equal(sitemapPaths.length, 47);
+  assert.equal(sitemapPaths.length, 48);
   assert.deepEqual(sitemapPaths.sort(), Object.keys(pages).sort());
-  assert.equal(handlers.filter(handler => handler.static_files?.endsWith('.htm')).length, 47);
+  assert.equal(handlers.filter(handler => handler.static_files?.endsWith('.htm')).length, 48);
   for (const [canonical, file] of Object.entries(pages)) {
     const handler = matchHandler(canonical);
     assert.equal(handler.static_files, file, canonical);
