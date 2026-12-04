@@ -1,0 +1,112 @@
+name: Stage Convert Formula on App Engine
+
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: convert-formula-app-engine-staging
+  cancel-in-progress: false
+
+jobs:
+  stage:
+    if: github.repository_id == '79661234' && github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      PROJECT_ID: convert-formulas
+      WIF_PROVIDER: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+      DEPLOY_SERVICE_ACCOUNT: ${{ vars.GCP_DEPLOY_SERVICE_ACCOUNT }}
+      RUNTIME_SERVICE_ACCOUNT: ${{ vars.GCP_APP_ENGINE_RUNTIME_SERVICE_ACCOUNT }}
+
+    steps:
+      - name: Check Google Cloud configuration
+        shell: bash
+        run: |
+          for name in WIF_PROVIDER DEPLOY_SERVICE_ACCOUNT RUNTIME_SERVICE_ACCOUNT; do
+            if [[ -z "${!name}" ]]; then
+              echo "::error::Missing Google Cloud configuration. See docs/app-engine-staging.md."
+              exit 1
+            fi
+          done
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Install Google Cloud CLI
+        uses: google-github-actions/setup-gcloud@aa5489c8933f4cc7a4f7d45035b3b1440c9c10db # v3
+
+      - name: Obtain a short-lived Google Cloud token
+        id: auth
+        uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3
+        with:
+          project_id: ${{ env.PROJECT_ID }}
+          workload_identity_provider: ${{ env.WIF_PROVIDER }}
+          service_account: ${{ env.DEPLOY_SERVICE_ACCOUNT }}
+          token_format: access_token
+          access_token_lifetime: 1800s
+          create_credentials_file: false
+          export_environment_variables: false
+
+      - name: Deploy with zero traffic
+        id: deploy
+        working-directory: convert-formula/FilesToDeploy
+        shell: bash
+        env:
+          CLOUDSDK_AUTH_ACCESS_TOKEN: ${{ steps.auth.outputs.access_token }}
+        run: |
+          set -euo pipefail
+          version="gha-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          existing="$(gcloud app versions list --project="$PROJECT_ID" \
+            --service=default --format='value(id)' --quiet)"
+          if grep -Fxq "$version" <<<"$existing"; then
+            echo "::error::App Engine version $version already exists; refusing to overwrite it."
+            exit 1
+          fi
+          gcloud app deploy app.yaml --project="$PROJECT_ID" \
+            --version="$version" --service-account="$RUNTIME_SERVICE_ACCOUNT" \
+            --no-promote --quiet
+
+          url="$(gcloud app versions describe "$version" --project="$PROJECT_ID" \
+            --service=default --format='value(versionUrl)' --quiet)"
+          case "$url" in
+            "https://$version-dot-"*.appspot.com) ;;
+            *) echo "::error::App Engine did not return an expected version-specific URL."; exit 1 ;;
+          esac
+          printf 'url=%s\nversion=%s\n' "$url" "$version" >>"$GITHUB_OUTPUT"
+
+      - name: Verify the staged pages
+        working-directory: convert-formula/FilesToDeploy
+        shell: bash
+        env:
+          PREVIEW_URL: ${{ steps.deploy.outputs.url }}
+          VERSION_ID: ${{ steps.deploy.outputs.version }}
+        run: |
+          set -euo pipefail
+          response="$(mktemp)"
+          trap 'rm -f "$response"' EXIT
+          check_route() {
+            local route="$1" expected="$2"
+            curl --fail --silent --show-error --retry 4 --retry-all-errors \
+              --max-time 20 --output "$response" "$PREVIEW_URL$route"
+            if ! cmp -s "$expected" "$response"; then
+              echo "::error::Staged $route did not match the checked-out release."
+              exit 1
+            fi
+          }
+          check_route / index.htm
+          check_route /w-wh static/w-wh/index.htm
+          check_route /about static/about/index.htm
+          check_route /battery-charge-time static/battery-charge-time/index.htm
+
+          {
+            printf '### Staged Convert Formula (%s)\n\n' "$VERSION_ID"
+            printf 'Verified the homepage, calculator, About, and Battery Charge Time against the release files.\n\n'
+            printf '[Open the calculator preview](%s/w-wh)\n\n' "$PREVIEW_URL"
+            printf 'No live traffic was moved.\n'
+          } >>"$GITHUB_STEP_SUMMARY"
