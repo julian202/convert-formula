@@ -83,7 +83,7 @@ jobs:
 
   promote:
     needs: stage
-    if: vars.GCP_PRODUCTION_RELEASE_ENABLED == 'true'
+    if: vars.GCP_RELEASE_PROMOTER != ''
     environment: convert-formula-production
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -105,7 +105,14 @@ jobs:
           access_token_lifetime: 900s
           create_credentials_file: false
           export_environment_variables: false
+      - name: Verify traffic manager access (read-only)
+        env:
+          CLOUDSDK_AUTH_ACCESS_TOKEN: ${{ steps.auth.outputs.access_token }}
+        run: |
+          gcloud app services describe default --project="$PROJECT_ID" --format=json >/dev/null
+          echo 'Traffic manager authenticated and can read the App Engine service.' >>"$GITHUB_STEP_SUMMARY"
       - name: Record rollback and switch traffic
+        if: vars.GCP_PRODUCTION_RELEASE_ENABLED == 'true' && endsWith(github.event.head_commit.message, '[publish]')
         env:
           CLOUDSDK_AUTH_ACCESS_TOKEN: ${{ steps.auth.outputs.access_token }}
           VERSION: ${{ needs.stage.outputs.version }}
@@ -133,6 +140,7 @@ jobs:
           jq -e --arg v "$VERSION" \
             '.split.allocations | length == 1 and .[$v] == 1' <<<"$allocation" >/dev/null
       - name: Check the public site
+        if: vars.GCP_PRODUCTION_RELEASE_ENABLED == 'true' && endsWith(github.event.head_commit.message, '[publish]')
         run: |
           bash scripts/check-release-pages.sh https://convert-formula.com
           echo 'Release verified on [Convert Formula](https://convert-formula.com/w-wh).' >>"$GITHUB_STEP_SUMMARY"
