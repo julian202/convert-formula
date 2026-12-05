@@ -1,5 +1,6 @@
 {
   "/wavenumber-wavelength": "static/wavenumber-wavelength/index.htm",
+  "/battery-runtime": "static/battery-runtime/index.htm",
   "/battery-charge-time": "static/battery-charge-time/index.htm",
   "/kwh-ah": "static/kwh-ah/index.htm",
   "/kwh-hp": "static/kwh-hp/index.htm",

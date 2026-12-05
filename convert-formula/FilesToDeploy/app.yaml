@@ -40,6 +40,13 @@ handlers:
   secure: always  
   redirect_http_response_code: 301
 
+- url: /battery-runtime$
+  static_files: static/battery-runtime/index.htm
+  upload: static/battery-runtime/index.htm
+  mime_type: text/html; charset=UTF-8
+  secure: always
+  redirect_http_response_code: 301
+
 - url: /battery-charge-time$
   static_files: static/battery-charge-time/index.htm
   upload: static/battery-charge-time/index.htm

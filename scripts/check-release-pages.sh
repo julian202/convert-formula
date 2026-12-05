@@ -31,3 +31,6 @@ check_route /mah-wh/es static/mah-wh/index_es.htm
 check_route /mah-wh/de static/mah-wh/index_de.htm
 check_route /static/mah-wh/calculator.js static/mah-wh/calculator.js
 check_route /static/mah-wh/calculator.css static/mah-wh/calculator.css
+check_route /battery-runtime static/battery-runtime/index.htm
+check_route /static/battery-runtime/calculator.js static/battery-runtime/calculator.js
+check_route /static/battery-runtime/calculator.css static/battery-runtime/calculator.css

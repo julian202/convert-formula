@@ -8,6 +8,7 @@ const routes = {
   '/': 'index.htm',
   '/w-wh': 'static/w-wh/index.htm',
   '/about': 'static/about/index.htm',
+  '/battery-runtime': 'static/battery-runtime/index.htm',
   '/battery-charge-time': 'static/battery-charge-time/index.htm',
   '/mah-wh': 'static/mah-wh/index.htm',
   '/mah-wh/es': 'static/mah-wh/index_es.htm',
@@ -51,5 +52,6 @@ for (const [w, h, result, error] of [
   assert.equal(fields['W-error'].textContent + fields['hours-error'].textContent +
     fields['result-error'].textContent, error, 'Inline feedback: ' + w + ' × ' + h);
 }
-console.log('Seven deployment routes and eight W to Wh calculator cases passed.');
+console.log(Object.keys(routes).length + ' deployment routes and eight W to Wh calculator cases passed.');
 require('./test-mah-wh.cjs');
+require('./test-battery-runtime.cjs');

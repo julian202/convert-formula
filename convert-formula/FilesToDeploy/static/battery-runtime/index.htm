@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Battery Runtime &amp; Sizing Calculator | Convert Formula</title>
+  <meta name="description" content="Estimate battery runtime from watt-hours or amp-hours and volts, or calculate the battery size you need to run a load for a set number of hours.">
+  <link rel="canonical" href="https://convert-formula.com/battery-runtime">
+  <link rel="stylesheet" href="/static/styles.css">
+  <link rel="stylesheet" href="/static/battery-runtime/calculator.css">
+  <script defer src="/static/battery-runtime/calculator.js"></script>
+</head>
+<body>
+  <header class="w3-teal">
+    <div class="runtime-wrap">
+      <a href="/">Convert-Formula.com</a>
+      <h1>Battery Runtime &amp; Sizing Calculator</h1>
+    </div>
+  </header>
+  <main class="runtime-wrap">
+    <p>Find out how long a battery can power your device, or how much battery capacity you need. Use your device’s average power draw in watts.</p>
+    <noscript><p>Enable JavaScript to use the calculator. The formulas and worked example are below.</p></noscript>
+
+    <form id="battery-calculator" class="runtime-card" novalidate>
+      <div class="runtime-grid">
+        <label for="mode">What do you want to calculate?
+          <select id="mode">
+            <option value="runtime">How long a battery will last</option>
+            <option value="size">How much battery capacity I need</option>
+          </select>
+        </label>
+        <label for="watts">Average load (W)
+          <input id="watts" type="text" inputmode="decimal" placeholder="e.g. 120">
+        </label>
+      </div>
+      <fieldset id="runtime-fields">
+        <legend>Battery capacity</legend>
+        <div class="runtime-grid">
+          <label for="unit">What’s on your battery label?
+            <select id="unit">
+              <option value="wh">Watt-hours (Wh)</option>
+              <option value="ah">Amp-hours (Ah) and volts (V)</option>
+            </select>
+          </label>
+          <label id="wh-field" for="wh">Rated capacity (Wh)
+            <input id="wh" type="text" inputmode="decimal" placeholder="e.g. 1200">
+          </label>
+          <label id="ah-field" for="ah" hidden>Rated capacity (Ah)
+            <input id="ah" type="text" inputmode="decimal" placeholder="e.g. 100" disabled>
+          </label>
+          <label id="volts-field" for="volts" hidden>Rated battery voltage (V)
+            <input id="volts" type="text" inputmode="decimal" placeholder="e.g. 12" disabled>
+          </label>
+        </div>
+      </fieldset>
+      <fieldset id="size-fields" hidden disabled>
+        <legend>Target runtime</legend>
+        <div class="runtime-grid">
+          <label for="hours">Hours you want to run the load
+            <input id="hours" type="text" inputmode="decimal" placeholder="e.g. 7.2">
+          </label>
+          <label for="size-volts">Rated battery voltage (V), optional
+            <input id="size-volts" type="text" inputmode="decimal" placeholder="e.g. 12" aria-describedby="size-note">
+          </label>
+        </div>
+        <p id="size-note" class="runtime-hint">Enter voltage to get the required capacity in Ah as well as Wh.</p>
+      </fieldset>
+
+      <details id="loss-settings">
+        <summary>Adjust usable capacity and inverter efficiency (optional)</summary>
+        <div class="runtime-grid">
+          <label for="usable">Usable battery capacity (%)
+            <input id="usable" type="text" inputmode="decimal" placeholder="100" aria-describedby="loss-note">
+          </label>
+          <label for="efficiency">Inverter efficiency (%)
+            <input id="efficiency" type="text" inputmode="decimal" placeholder="100" aria-describedby="loss-note">
+          </label>
+        </div>
+        <p id="loss-note" class="runtime-hint">Blank means 100%. Use the share of rated capacity you plan to draw. If there is no inverter, leave efficiency blank.</p>
+      </details>
+      <p id="assumptions" class="runtime-hint">Assumptions: 100% usable capacity and 100% inverter efficiency (no inverter losses).</p>
+      <button type="submit">Calculate</button>
+      <p class="runtime-error" id="error" role="alert"></p>
+      <div id="result" role="status" aria-atomic="true"></div>
+    </form>
+
+    <section aria-labelledby="formulas">
+      <h2 id="formulas">How the estimate works</h2>
+      <ul>
+        <li><strong>Battery energy (Wh)</strong> = rated capacity (Ah) × rated battery voltage (V).</li>
+        <li><strong>Runtime (hours)</strong> = rated battery energy (Wh) × usable fraction × inverter efficiency ÷ average load (W).</li>
+        <li><strong>Required rated capacity (Wh)</strong> = average load (W) × target hours ÷ (usable fraction × inverter efficiency).</li>
+      </ul>
+      <p>For example, a 12 V, 100 Ah battery stores 1,200 Wh. At 80% usable capacity and 90% inverter efficiency, it delivers about 864 Wh to the load. That’s about 7 hours and 12 minutes at 120 W.</p>
+      <p>This is an estimate, not a guarantee. Actual runtime depends on battery age, temperature, load changes, and equipment losses. For sizing, leave a margin and check that the battery and inverter can handle the device’s peak or startup power as well as its average draw.</p>
+    </section>
+
+    <footer><a href="/">All calculators</a> · <a href="/ah-h">Ah to hours from amps</a> · <a href="/about">About</a></footer>
+  </main>
+</body>
+</html>
