@@ -1,6 +1,6 @@
 # Configure Convert Formula production releases
 
-A push to the dedicated **release** branch runs calculator tests first. Once configured, it deploys a uniquely named App Engine version with zero traffic, checks four preview routes against the same checked-out files, and only then can move traffic. It checks the public site after the switch and records the preceding traffic split for rollback. Neither ordinary commits to master nor creating the release branch can move traffic. The [manual preview workflow](app-engine-staging.md) still works independently.
+A push to the dedicated **release** branch runs calculator tests first. Once configured, it deploys a uniquely named App Engine version with zero traffic, checks four preview routes against the same checked-out files, and only then can move traffic. Publishing also requires an explicit `[publish]` suffix in the head commit message. It checks the public site after the switch and records the preceding traffic split for rollback. Neither ordinary commits to master nor creating the release branch can move traffic. The [manual preview workflow](app-engine-staging.md) still works independently.
 
 ## One-time, keyless access setup
 
@@ -110,9 +110,9 @@ If a newly created service account is not ready, wait a minute or two and rerun 
 ## Enable in GitHub
 
 1. Put the two printed values into [repository Actions variables](https://github.com/julian202/convert-formula/settings/variables/actions). Keep the existing staging variables as-is.
-2. For a no-traffic rehearsal, leave `GCP_PRODUCTION_RELEASE_ENABLED` unset. The next push to `release` will run the tests and stage and verify a preview.
+2. For a no-traffic rehearsal, leave `GCP_PRODUCTION_RELEASE_ENABLED` unset. The next push to `release` will run the tests, stage and verify a preview, and authenticate the traffic manager for a read-only check. A commit without the `[publish]` suffix cannot switch traffic, even if the production variable is enabled.
 3. When ready to authorize automatic traffic switches for future release pushes, add repository variable `GCP_PRODUCTION_RELEASE_ENABLED` with value `true`. Changing the variable alone doesn't start a run. Ordinary commits to `master` still don't deploy. Only push trusted, reviewed changes to the release branch; do not enable force pushes or give untrusted collaborators write access. If configuring GitHub environment branch restrictions, allow only `release` for both release environments.
-4. To publish after setup, fast-forward `release` to the exact tested commit. Monitor [Release Convert Formula](https://github.com/julian202/convert-formula/actions/workflows/release-app-engine.yml). Leave the last production version deployed for rollback.
+4. To publish after setup, fast-forward `release` to the exact tested commit whose commit message ends with `[publish]` (a separate empty release commit is fine). Monitor [Release Convert Formula](https://github.com/julian202/convert-formula/actions/workflows/release-app-engine.yml). Leave the last production version deployed for rollback.
 
 ## Pause or roll back
 
