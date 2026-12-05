@@ -27,6 +27,7 @@ First open the currently serving version in App Engine and note its **service ac
   DEPLOYER="$DEPLOYER_ID@$PROJECT.iam.gserviceaccount.com"
 
   gcloud services enable iam.googleapis.com iamcredentials.googleapis.com sts.googleapis.com \
+    appengine.googleapis.com cloudbuild.googleapis.com \
     --project="$PROJECT"
 
   gcloud iam service-accounts create "$DEPLOYER_ID" --project="$PROJECT" \

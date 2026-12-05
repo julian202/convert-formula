@@ -1,0 +1,138 @@
+name: Release Convert Formula
+
+on:
+  push:
+    branches: [release]
+
+permissions: {}
+
+concurrency:
+  group: convert-formula-production
+  cancel-in-progress: false
+
+env:
+  PROJECT_ID: convert-formulas
+  SITE_DIR: convert-formula/FilesToDeploy
+
+jobs:
+  test:
+    if: github.repository_id == '79661234' && github.ref == 'refs/heads/release' && !github.event.deleted
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - run: node scripts/test-release.cjs
+
+  stage:
+    needs: test
+    if: "!github.event.created && vars.GCP_RELEASE_PROVIDER != ''"
+    environment: convert-formula-release-stage
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      id-token: write
+    outputs:
+      version: ${{ steps.deploy.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      # This only installs the CLI; the deploy step uses an explicit access token.
+      - uses: google-github-actions/setup-gcloud@aa5489c8933f4cc7a4f7d45035b3b1440c9c10db # v3
+      - name: Authenticate as the staging deployer
+        id: auth
+        uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3
+        with:
+          workload_identity_provider: ${{ vars.GCP_RELEASE_PROVIDER }}
+          service_account: ${{ vars.GCP_DEPLOY_SERVICE_ACCOUNT }}
+          token_format: access_token
+          access_token_lifetime: 1800s
+          create_credentials_file: false
+          export_environment_variables: false
+      - name: Deploy the preview with no live traffic
+        id: deploy
+        env:
+          CLOUDSDK_AUTH_ACCESS_TOKEN: ${{ steps.auth.outputs.access_token }}
+          RUNTIME_ACCOUNT: ${{ vars.GCP_APP_ENGINE_RUNTIME_SERVICE_ACCOUNT }}
+        run: |
+          set -euo pipefail
+          test -n "$RUNTIME_ACCOUNT"
+          version="rel-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          versions="$(gcloud app versions list --project="$PROJECT_ID" --service=default --format=json)"
+          if jq -e --arg v "$version" 'any(.[]; (.version.id // .id) == $v)' <<<"$versions" >/dev/null; then
+            echo "::error::Version $version already exists; refusing to overwrite it."
+            exit 1
+          fi
+          (cd "$SITE_DIR" && gcloud app deploy app.yaml --project="$PROJECT_ID" \
+            --version="$version" --service-account="$RUNTIME_ACCOUNT" --no-promote --quiet)
+          url="$(gcloud app versions describe "$version" --project="$PROJECT_ID" \
+            --service=default --format='value(versionUrl)')"
+          case "$url" in
+            "https://$version-dot-"*.appspot.com) ;;
+            *) echo "::error::Unexpected App Engine preview URL."; exit 1 ;;
+          esac
+          bash scripts/check-release-pages.sh "$url"
+          printf 'version=%s\n' "$version" >>"$GITHUB_OUTPUT"
+          printf 'Preview verified: [%s](%s/w-wh). No live traffic moved by staging.\n' \
+            "$version" "$url" >>"$GITHUB_STEP_SUMMARY"
+
+  promote:
+    needs: stage
+    if: vars.GCP_PRODUCTION_RELEASE_ENABLED == 'true'
+    environment: convert-formula-production
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: google-github-actions/setup-gcloud@aa5489c8933f4cc7a4f7d45035b3b1440c9c10db # v3
+      - name: Authenticate as the traffic manager
+        id: auth
+        uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3
+        with:
+          workload_identity_provider: ${{ vars.GCP_RELEASE_PROVIDER }}
+          service_account: ${{ vars.GCP_RELEASE_PROMOTER }}
+          token_format: access_token
+          access_token_lifetime: 900s
+          create_credentials_file: false
+          export_environment_variables: false
+      - name: Record rollback and switch traffic
+        env:
+          CLOUDSDK_AUTH_ACCESS_TOKEN: ${{ steps.auth.outputs.access_token }}
+          VERSION: ${{ needs.stage.outputs.version }}
+        run: |
+          set -euo pipefail
+          [[ "$VERSION" =~ ^rel-$GITHUB_RUN_ID-[0-9]+$ ]]
+          head="$(git ls-remote https://github.com/julian202/convert-formula.git refs/heads/release | cut -f1)"
+          if [[ "$head" != "$GITHUB_SHA" ]]; then
+            echo "::error::A newer release is on the branch; refusing to publish this run."
+            exit 1
+          fi
+          previous="$(gcloud app services describe default --project="$PROJECT_ID" --format=json)"
+          splits="$(jq -er '.split.allocations | select(length > 0) | to_entries | map("\(.key)=\(.value)") | join(",")' <<<"$previous")"
+          split_by="$(jq -er '(.split.shardBy // "IP") | ascii_downcase | select(. == "ip" or . == "cookie" or . == "random")' <<<"$previous")"
+          [[ "$splits" =~ ^[a-z0-9,=.-]+$ ]]
+          {
+            echo '### Traffic allocation before release'
+            printf 'Rollback (authorized Cloud Shell): \x60gcloud app services set-traffic default --project=%s --splits=%s --split-by=%s\x60\n\n' \
+              "$PROJECT_ID" "$splits" "$split_by"
+          } >>"$GITHUB_STEP_SUMMARY"
+          # This application does not enable warmup. Keep the prior version deployed.
+          gcloud app services set-traffic default --project="$PROJECT_ID" \
+            --splits="$VERSION=1" --split-by="$split_by" --quiet
+          allocation="$(gcloud app services describe default --project="$PROJECT_ID" --format=json)"
+          jq -e --arg v "$VERSION" \
+            '.split.allocations | length == 1 and .[$v] == 1' <<<"$allocation" >/dev/null
+      - name: Check the public site
+        run: |
+          bash scripts/check-release-pages.sh https://convert-formula.com
+          echo 'Release verified on [Convert Formula](https://convert-formula.com/w-wh).' >>"$GITHUB_STEP_SUMMARY"

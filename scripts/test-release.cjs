@@ -1,0 +1,51 @@
+'use strict';
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+const site = path.resolve(__dirname, '../convert-formula/FilesToDeploy');
+const routes = {
+  '/': 'index.htm',
+  '/w-wh': 'static/w-wh/index.htm',
+  '/about': 'static/about/index.htm',
+  '/battery-charge-time': 'static/battery-charge-time/index.htm',
+};
+const app = fs.readFileSync(path.join(site, 'app.yaml'), 'utf8');
+for (const [route, file] of Object.entries(routes)) {
+  assert.ok(fs.statSync(path.join(site, file)).isFile(), route);
+  assert.ok(app.split(/\n(?=- url:)/).some(block =>
+    block.split('\n').includes('- url: ' + route + '$') &&
+    block.split('\n').includes('  static_files: ' + file)), 'App Engine mapping: ' + route);
+}
+const html = fs.readFileSync(path.join(site, routes['/w-wh']), 'utf8');
+const script = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)]
+  .map(match => match[1]).find(code => /\bfunction convert\(/.test(code));
+assert.ok(script, 'Missing calculator script');
+const onclick = html.match(/onclick="([^"]+)"/)?.[1];
+assert.equal(onclick, 'convert();', 'Calculate button must run the tested function');
+const ids = ['W', 'hours', 'Wh', 'W-error', 'hours-error', 'result-error'];
+for (const id of ids) assert.ok(html.includes('id="' + id + '"'), 'Missing element: ' + id);
+for (const [w, h, result, error] of [
+  ['100', '2', '200', ''],
+  ['0', '2', '0', ''],
+  ['0.1', '0.2', '0.02', ''],
+  ['12,5', '0,5', '6,25', ''],
+  ['', '2', '', 'Enter power in watts.'],
+  ['abc', '2', '', 'Enter a valid power in watts (0 or greater).'],
+  ['100', '-2', '', 'Enter a valid duration in hours (0 or greater).'],
+  ['1e308', '2', '', 'The result is too large. Try smaller values.'],
+]) {
+  const fields = Object.fromEntries(ids.map(id => [id, {
+    value: '', textContent: '', setAttribute() {}, removeAttribute() {},
+    addEventListener() {}, focus() {},
+  }]));
+  fields.W.value = w;
+  fields.hours.value = h;
+  vm.runInNewContext(script + '\n' + onclick, {
+    document: { getElementById: id => fields[id] },
+  }, { timeout: 1000 });
+  assert.equal(fields.Wh.value, result, w + ' × ' + h);
+  assert.equal(fields['W-error'].textContent + fields['hours-error'].textContent +
+    fields['result-error'].textContent, error, 'Inline feedback: ' + w + ' × ' + h);
+}
+console.log('Four deployment routes and eight calculator cases passed.');

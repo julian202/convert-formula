@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+set -euo pipefail
+origin="$1"
+case "$origin" in
+  https://convert-formula.com|https://rel-*-dot-*.appspot.com) ;;
+  *) echo "Not a Convert Formula release URL." >&2; exit 1 ;;
+esac
+site="$(cd "$(dirname "$0")/../convert-formula/FilesToDeploy" && pwd)"
+response="$(mktemp)"
+trap 'rm -f "$response"' EXIT
+check_route() {
+  local route="$1" file="$2" attempt
+  for attempt in 1 2 3 4 5 6; do
+    if curl --fail --silent --show-error --max-time 12 -H 'Cache-Control: no-cache' \
+        --output "$response" "$origin$route?release-check=$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-$attempt" &&
+        cmp -s "$site/$file" "$response"; then
+      printf 'Verified %s%s\n' "$origin" "$route"
+      return
+    fi
+    if [[ "$attempt" != 6 ]]; then sleep 5; fi
+  done
+  echo "::error::$origin$route did not match the release files. Check the version before retrying or rolling back."
+  return 1
+}
+check_route / index.htm
+check_route /w-wh static/w-wh/index.htm
+check_route /about static/about/index.htm
+check_route /battery-charge-time static/battery-charge-time/index.htm
