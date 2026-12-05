@@ -26,3 +26,8 @@ check_route / index.htm
 check_route /w-wh static/w-wh/index.htm
 check_route /about static/about/index.htm
 check_route /battery-charge-time static/battery-charge-time/index.htm
+check_route /mah-wh static/mah-wh/index.htm
+check_route /mah-wh/es static/mah-wh/index_es.htm
+check_route /mah-wh/de static/mah-wh/index_de.htm
+check_route /static/mah-wh/calculator.js static/mah-wh/calculator.js
+check_route /static/mah-wh/calculator.css static/mah-wh/calculator.css

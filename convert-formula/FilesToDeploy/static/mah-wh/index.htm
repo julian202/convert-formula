@@ -49,6 +49,8 @@
      crossorigin="anonymous"></script>
 <link rel="stylesheet" href="../styles.css">
 <script defer src="/static/sidebar-ads.js"></script>
+<link rel="stylesheet" href="/static/mah-wh/calculator.css">
+<script defer src="/static/mah-wh/calculator.js"></script>
 </head>
 <body>
 <div class="w3-sidebar w3-bar-block w3-collapse w3-card w3-animate-left" style="width:205px;" id="mySidebar">
@@ -85,12 +87,27 @@
 			<div>
 	            <span>Insert milliamp-hours (mAh) and voltage (V) below and click on Calculate to obtain Watt-hours (Wh).</span>
 			</div>	
-			<div>
-	            <div class="divinput"><input size="8" id="mAh" type="text" name="mAh"> <span class="units">mAh</span> </div>
-            	<div class="divinput"><input size="8" id="volts" type="text" name="V"> <span class="units">V</span> </div>
-            	<div class="divinput"><input type="submit" value="Calculate" onclick="convert();"></div>	
-            	<div class="divinput"><input size="8" id="watts" type="text" name="Wh"> <span class="units">Wh</span> </div>
-			</div>
+			<form class="battery-converter" data-battery-direction="mah-to-wh" novalidate>
+				<div class="battery-converter__fields">
+					<div>
+						<label for="mah-to-wh-amount">Battery capacity (mAh)</label>
+						<input id="mah-to-wh-amount" type="text" inputmode="decimal" autocomplete="off" required data-amount aria-describedby="mah-to-wh-amount-error">
+						<p id="mah-to-wh-amount-error" class="battery-converter__error" data-amount-error aria-live="polite"></p>
+					</div>
+					<div>
+						<label for="mah-to-wh-voltage">Rated battery voltage (V)</label>
+						<input id="mah-to-wh-voltage" type="text" inputmode="decimal" autocomplete="off" required data-voltage aria-describedby="mah-to-wh-voltage-hint mah-to-wh-voltage-error">
+						<p id="mah-to-wh-voltage-error" class="battery-converter__error" data-voltage-error aria-live="polite"></p>
+					</div>
+				</div>
+				<p id="mah-to-wh-voltage-hint" class="battery-converter__hint">Use the rated voltage that goes with the capacity on your battery label, not the output voltage of a USB port or charger.</p>
+				<button type="submit">Calculate</button>
+				<div class="battery-converter__result">
+					<label for="mah-to-wh-result">Energy in watt-hours</label>
+					<output id="mah-to-wh-result" for="mah-to-wh-amount mah-to-wh-voltage" aria-live="polite" aria-atomic="true" data-result></output>
+				</div>
+				<p class="battery-converter__error" data-range-error role="status"></p>
+			</form>
 			<div>
             	<span> The formula is (mAh)*(V)/1000 = (Wh).</span>
 	            <span> For example, if you have a 300mAh battery rated at 5V, you obtain 300mAh * 5V / 1000 = 1.5Wh.</span>
@@ -108,12 +125,27 @@
 			<div>
             	<span>Insert Watt-hours (Wh) and voltage (V) below and click on Calculate to obtain milliamp-hours (mAh).</span>
 			</div>	
-			<div>
-	            <div class="divinput"><input size="8" id="watts2" type="text" name="Wh"> <span class="units">Wh</span></div>
-	            <div class="divinput"><input size="8" id="volts2" type="text" name="V"> <span class="units">V</span></div>
-	            <div class="divinput"><input type="submit" value="Calculate" onclick="convert2();"></div>	
-	            <div class="divinput"><input size="8" id="mAh2" type="text" name="mAh"> <span class="units">mAh</span></div>
-			</div>
+			<form class="battery-converter" data-battery-direction="wh-to-mah" novalidate>
+				<div class="battery-converter__fields">
+					<div>
+						<label for="wh-to-mah-amount">Energy (Wh)</label>
+						<input id="wh-to-mah-amount" type="text" inputmode="decimal" autocomplete="off" required data-amount aria-describedby="wh-to-mah-amount-error">
+						<p id="wh-to-mah-amount-error" class="battery-converter__error" data-amount-error aria-live="polite"></p>
+					</div>
+					<div>
+						<label for="wh-to-mah-voltage">Rated battery voltage (V)</label>
+						<input id="wh-to-mah-voltage" type="text" inputmode="decimal" autocomplete="off" required data-voltage aria-describedby="wh-to-mah-voltage-hint wh-to-mah-voltage-error">
+						<p id="wh-to-mah-voltage-error" class="battery-converter__error" data-voltage-error aria-live="polite"></p>
+					</div>
+				</div>
+				<p id="wh-to-mah-voltage-hint" class="battery-converter__hint">Use the rated voltage that goes with the capacity on your battery label, not the output voltage of a USB port or charger.</p>
+				<button type="submit">Calculate</button>
+				<div class="battery-converter__result">
+					<label for="wh-to-mah-result">Capacity in milliamp-hours</label>
+					<output id="wh-to-mah-result" for="wh-to-mah-amount wh-to-mah-voltage" aria-live="polite" aria-atomic="true" data-result></output>
+				</div>
+				<p class="battery-converter__error" data-range-error role="status"></p>
+			</form>
 			<div>
              	<span> The formula is (Wh)*1000/(V) = (mAh).</span>
             	<span> For example, if you have a 1.5Wh at 5V, you obtain 1.5Wh * 1000 / 5V = 300mAh.</span>
@@ -135,50 +167,6 @@
 </div>
 
 <script  type="text/javascript">
-	function convert(){
-		a=document.getElementById("mAh").value;
-		aContainsComma=a.includes(",");
-		aContainsDot=a.includes(".");	
-		if (aContainsComma){
-			//alert("contains commma");
-			a=a.replace(/,/g , ".");
-		}		
-		b=document.getElementById("volts").value;
-		bContainsComma=b.includes(",");
-		bContainsDot=b.includes(".");	
-		if (bContainsComma){
-			//alert("contains commma");
-			b=b.replace(/,/g , ".");
-		}
-		c=a*b/1000;
-		c=c.toString();
-		if ((aContainsComma)||(bContainsComma)){
-			c=c.replace(/\./g , ",");
-		}		
-		document.getElementById("watts").value=c;	
-	}
-	function convert2(){
-		a=document.getElementById("watts2").value;
-		aContainsComma=a.includes(",");
-		aContainsDot=a.includes(".");	
-		if (aContainsComma){
-			//alert("contains commma");
-			a=a.replace(/,/g , ".");
-		}	
-		b=document.getElementById("volts2").value;
-		bContainsComma=b.includes(",");
-		bContainsDot=b.includes(".");	
-		if (bContainsComma){
-			//alert("contains commma");
-			b=b.replace(/,/g , ".");
-		}
-		c=1000*a/b;
-		c=c.toString();
-		if ((aContainsComma)||(bContainsComma)){
-			c=c.replace(/\./g , ",");
-		}	
-		document.getElementById("mAh2").value=c;	
-	}
 	function w3_open() {
 	  document.getElementById("mySidebar").style.display = "block";
 	  document.getElementById("myOverlay").style.display = "block";

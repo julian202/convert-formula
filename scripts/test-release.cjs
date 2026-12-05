@@ -9,6 +9,9 @@ const routes = {
   '/w-wh': 'static/w-wh/index.htm',
   '/about': 'static/about/index.htm',
   '/battery-charge-time': 'static/battery-charge-time/index.htm',
+  '/mah-wh': 'static/mah-wh/index.htm',
+  '/mah-wh/es': 'static/mah-wh/index_es.htm',
+  '/mah-wh/de': 'static/mah-wh/index_de.htm',
 };
 const app = fs.readFileSync(path.join(site, 'app.yaml'), 'utf8');
 for (const [route, file] of Object.entries(routes)) {
@@ -48,4 +51,5 @@ for (const [w, h, result, error] of [
   assert.equal(fields['W-error'].textContent + fields['hours-error'].textContent +
     fields['result-error'].textContent, error, 'Inline feedback: ' + w + ' × ' + h);
 }
-console.log('Four deployment routes and eight calculator cases passed.');
+console.log('Seven deployment routes and eight W to Wh calculator cases passed.');
+require('./test-mah-wh.cjs');
