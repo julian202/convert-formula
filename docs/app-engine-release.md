@@ -33,15 +33,40 @@ Review before pasting:
 
   MAPPING='google.subject=assertion.sub,attribute.release_env=assertion.environment'
   CONDITION="assertion.repository_owner_id == '9217544' && assertion.repository_id == '79661234' && assertion.ref == 'refs/heads/release' && assertion.event_name == 'push' && assertion.workflow_ref == 'julian202/convert-formula/.github/workflows/release-app-engine.yml@refs/heads/release' && assertion.environment in ['convert-formula-release-stage', 'convert-formula-production']"
-  if ! gcloud iam workload-identity-pools providers describe "$PROVIDER" --project="$PROJECT" \
-      --location=global --workload-identity-pool="$POOL" >/dev/null 2>&1; then
-    gcloud iam workload-identity-pools providers create-oidc "$PROVIDER" --project="$PROJECT" \
-      --location=global --workload-identity-pool="$POOL" \
-      --issuer-uri=https://token.actions.githubusercontent.com \
-      --attribute-mapping="$MAPPING" --attribute-condition="$CONDITION"
+  describe_provider() {
+    gcloud iam workload-identity-pools providers describe "$PROVIDER" --project="$PROJECT" \
+      --location=global --workload-identity-pool="$POOL" --format=json
+  }
+  if ! PROVIDER_JSON="$(describe_provider 2>&1)"; then
+    if [[ "$PROVIDER_JSON" != *NOT_FOUND* ]]; then
+      printf '%s\n' "$PROVIDER_JSON" >&2
+      exit 1
+    fi
+    if ! CREATE_RESULT="$(gcloud iam workload-identity-pools providers create-oidc "$PROVIDER" \
+        --project="$PROJECT" --location=global --workload-identity-pool="$POOL" \
+        --issuer-uri=https://token.actions.githubusercontent.com \
+        --attribute-mapping="$MAPPING" --attribute-condition="$CONDITION" 2>&1)"; then
+      if [[ "$CREATE_RESULT" != *ALREADY_EXISTS* ]]; then
+        printf '%s\n' "$CREATE_RESULT" >&2
+        exit 1
+      fi
+    fi
+    echo 'Waiting for Google Cloud to make the identity provider visible.'
+    for delay in 0 5 10 20 40 60; do
+      sleep "$delay"
+      if PROVIDER_JSON="$(describe_provider 2>&1)"; then
+        break
+      fi
+      if [[ "$PROVIDER_JSON" != *NOT_FOUND* ]]; then
+        printf '%s\n' "$PROVIDER_JSON" >&2
+        exit 1
+      fi
+    done
+    if [[ "$PROVIDER_JSON" == *NOT_FOUND* ]]; then
+      echo 'The provider is still not visible. Wait a few minutes and rerun this block; do not delete it.' >&2
+      exit 1
+    fi
   fi
-  PROVIDER_JSON="$(gcloud iam workload-identity-pools providers describe "$PROVIDER" --project="$PROJECT" \
-    --location=global --workload-identity-pool="$POOL" --format=json)"
   jq -e --arg c "$CONDITION" \
     '.attributeCondition == $c and .oidc.issuerUri == "https://token.actions.githubusercontent.com" and
      .attributeMapping == {"google.subject":"assertion.sub","attribute.release_env":"assertion.environment"} and
