@@ -67,3 +67,22 @@ console.log(Object.keys(routes).length + ' deployment routes and eight W to Wh c
 require('./test-mah-wh.cjs');
 require('./test-battery-runtime.cjs');
 require('./test-battery-bank.cjs');
+
+
+const { handleRequest } = require(path.join(site, 'server.cjs'));
+for (const alias of ['/mah-wh/sp', '/mah-wh/sp/', '/mah-wh/sp/index.htm', '/mah-wh/sp/index.html']) {
+  let ended = false;
+  handleRequest({ method: 'GET', url: alias + '?from=legacy' }, {
+    writeHead(status, headers) {
+      assert.equal(status, 301, alias);
+      assert.equal(headers.Location, '/mah-wh/es?from=legacy', alias);
+    },
+    end() { ended = true; },
+  });
+  assert.ok(ended, alias);
+}
+handleRequest({ method: 'GET', url: '/mah-wh/sp/unrelated' }, {
+  writeHead(status) { assert.equal(status, 404); },
+  end() {},
+});
+console.log('Legacy Spanish URLs redirect directly to the canonical calculator.');

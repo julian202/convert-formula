@@ -37,3 +37,21 @@ check_route /static/battery-runtime/calculator.css static/battery-runtime/calcul
 check_route /battery-bank static/battery-bank/index.htm
 check_route /static/battery-bank/calculator.js static/battery-bank/calculator.js
 check_route /static/battery-bank/calculator.css static/battery-bank/calculator.css
+
+
+check_redirect() {
+  local route="$1" target="$2" attempt query actual
+  for attempt in 1 2 3 4 5 6; do
+    query="?release-check=$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-$attempt"
+    if actual="$(curl --fail --silent --show-error --max-time 12 -H 'Cache-Control: no-cache' \
+        --output /dev/null --write-out '%{http_code} %{redirect_url}' "$origin$route$query")" &&
+        [[ "$actual" == "301 $origin$target$query" ]]; then
+      printf 'Verified %s%s redirects to %s\n' "$origin" "$route" "$target"
+      return
+    fi
+    if [[ "$attempt" != 6 ]]; then sleep 5; fi
+  done
+  echo "::error::$origin$route did not return the expected permanent redirect to $target."
+  return 1
+}
+check_redirect /mah-wh/sp /mah-wh/es

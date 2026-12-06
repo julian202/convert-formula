@@ -17,6 +17,11 @@ for (const suffix of ['', '/', '/index.htm', '/index.html']) {
   redirects.set('/wavenumber' + suffix, '/wavenumber-wavelength');
 }
 
+// Retain the legacy Spanish URL without creating a second indexable page.
+for (const suffix of ['', '/', '/index.htm', '/index.html']) {
+  redirects.set('/mah-wh/sp' + suffix, '/mah-wh/es');
+}
+
 const notFound = `<!DOCTYPE html>
 <html lang="en">
 <head>
