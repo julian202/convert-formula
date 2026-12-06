@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Battery Bank Calculator: Series and Parallel | Convert Formula</title>
+  <meta name="description" content="Calculate nominal battery bank voltage, amp-hours, watt-hours, and total battery count for identical batteries in series and parallel.">
+  <link rel="canonical" href="https://convert-formula.com/battery-bank">
+  <link rel="stylesheet" href="/static/styles.css">
+  <link rel="stylesheet" href="/static/battery-bank/calculator.css">
+  <script defer src="/static/battery-bank/calculator.js"></script>
+</head>
+<body>
+  <header class="w3-teal bank-header">
+    <div class="bank-wrap">
+      <a href="/">Convert-Formula.com</a>
+      <h1>Battery Bank Calculator</h1>
+    </div>
+  </header>
+  <main class="bank-wrap">
+    <p>Find the total voltage, capacity, and energy for a bank of identical batteries in series, parallel, or both.</p>
+    <noscript><p>Enable JavaScript to use the calculator, or use the formulas below.</p></noscript>
+    <form id="bank-calculator" class="bank-card" novalidate>
+      <fieldset>
+        <legend>One battery’s ratings</legend>
+        <div class="bank-grid">
+          <label for="volts">Nominal voltage (V)
+            <input id="volts" type="text" inputmode="decimal" placeholder="e.g. 12" required>
+          </label>
+          <label for="capacity">Rated capacity (Ah)
+            <input id="capacity" type="text" inputmode="decimal" placeholder="e.g. 100" required>
+          </label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Bank configuration</legend>
+        <div class="bank-grid">
+          <label for="series">Batteries in each series string
+            <input id="series" type="text" inputmode="numeric" value="1" required>
+          </label>
+          <label for="parallel">Identical strings in parallel
+            <input id="parallel" type="text" inputmode="numeric" value="1" required>
+          </label>
+        </div>
+        <p class="bank-hint">Parallel only? Leave series at 1. Series only? Leave parallel at 1.</p>
+      </fieldset>
+      <button type="submit">Calculate</button>
+      <p id="bank-error" class="bank-error" role="alert"></p>
+      <div id="bank-result" class="bank-result" role="status" aria-atomic="true"></div>
+    </form>
+    <section aria-labelledby="bank-formula">
+      <h2 id="bank-formula">How series and parallel change the ratings</h2>
+      <ul>
+        <li><strong>Voltage (V)</strong> = one battery’s voltage × batteries in each series string.</li>
+        <li><strong>Capacity (Ah)</strong> = one battery’s capacity × parallel strings.</li>
+        <li><strong>Energy (Wh)</strong> = bank voltage × bank capacity. This is rated energy, not necessarily the energy you can use.</li>
+        <li><strong>Total batteries</strong> = batteries in each string × parallel strings.</li>
+      </ul>
+      <p>For example, two identical series strings in parallel, each with two 12 V, 100 Ah batteries, give <strong>24 V, 200 Ah, and 4,800 Wh</strong> using four batteries.</p>
+      <p>This calculator estimates ratings, not wiring or compatibility. Use matching batteries, and check that the manufacturer permits the configuration and that your equipment supports the bank voltage.</p>
+      <p>Already know your load? Use the bank’s Wh in the <a href="/battery-runtime">Battery Runtime &amp; Sizing Calculator</a>.</p>
+    </section>
+    <footer><a href="/">All calculators</a> · <a href="/about">About</a></footer>
+  </main>
+</body>
+</html>

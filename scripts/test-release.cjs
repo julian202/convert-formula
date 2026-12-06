@@ -8,6 +8,7 @@ const routes = {
   '/': 'index.htm',
   '/w-wh': 'static/w-wh/index.htm',
   '/about': 'static/about/index.htm',
+  '/battery-bank': 'static/battery-bank/index.htm',
   '/battery-runtime': 'static/battery-runtime/index.htm',
   '/battery-charge-time': 'static/battery-charge-time/index.htm',
   '/mah-wh': 'static/mah-wh/index.htm',
@@ -55,3 +56,4 @@ for (const [w, h, result, error] of [
 console.log(Object.keys(routes).length + ' deployment routes and eight W to Wh calculator cases passed.');
 require('./test-mah-wh.cjs');
 require('./test-battery-runtime.cjs');
+require('./test-battery-bank.cjs');

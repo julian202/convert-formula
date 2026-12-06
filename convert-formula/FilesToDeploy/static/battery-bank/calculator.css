@@ -1,0 +1,18 @@
+.bank-wrap { max-width: 48rem; margin: 0 auto; padding: 1rem; }
+.bank-header { background: #00695c !important; }
+.bank-wrap h1 { font-size: clamp(1.75rem, 5vw, 2.5rem); line-height: 1.16; }
+.bank-wrap h2 { font-size: 1.55rem; }
+.bank-wrap footer { border-top: 1px solid #d5e4e0; margin-top: 1.5rem; padding-top: 1rem; }
+.bank-card { padding: clamp(.8rem, 4vw, 1.4rem); border: 1px solid #b8d3ce; border-radius: .65rem; background: #f7fbfa; }
+.bank-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem 1rem; }
+.bank-card label, .bank-card legend { font-weight: 600; }
+.bank-card input { display: block; width: 100%; min-height: 44px; margin-top: .25rem; padding: .45rem; border: 1px solid #638480; border-radius: .3rem; background: #fff; color: #172a27; font-size: 1.07rem; font-weight: normal; }
+.bank-card fieldset { min-width: 0; margin: 0 0 1rem; padding: .8rem; border: 1px solid #b8d3ce; }
+.bank-card button { min-height: 44px; border: 0; border-radius: .3rem; background: #00695c; color: #fff; padding: .5rem 1.25rem; cursor: pointer; }
+.bank-card :focus-visible { outline: 3px solid #00695c; outline-offset: 3px; }
+.bank-card [aria-invalid="true"] { border-color: #a01825; }
+.bank-hint { margin-bottom: 0; color: #394e4a; }
+.bank-error { color: #921624; }
+.bank-error:empty { margin: 0; }
+.bank-result:not(:empty) { margin-top: 1rem; padding: .8rem; border-left: .3rem solid #00695c; background: #e3f2ee; font-size: clamp(1.15rem, 4vw, 1.4rem); font-weight: 600; white-space: pre-line; overflow-wrap: anywhere; }
+@media (max-width: 600px) { .bank-grid { grid-template-columns: 1fr; } }
