@@ -28,6 +28,8 @@ const elements = Object.fromEntries(Array.from(html.matchAll(/\bid="([^"]+)"/g),
   focus() { focus = id; },
 }]));
 let focus;
+assert.match(html, /<option value="USD" selected>/);
+assert.equal([...html.matchAll(/<option value="[A-Z]{3}"/g)].length, 15);
 const get = id => { assert.ok(elements[id], id); return elements[id]; };
 vm.runInNewContext(read(base + 'calculator.js'), { document: { getElementById: get } }, { timeout: 1000 });
 const form = get('cost-calculator');
@@ -69,4 +71,24 @@ for (const [input, id, pattern] of [
   assert.equal(get(id).attrs.get('aria-invalid'), 'true');
   assert.match(get('cost-error').textContent, pattern);
 }
-console.log('Electricity cost periods, rates, validation, links, and redirect passed.');
+for (const [code, rate, expected] of [
+  ['EUR', '0.25', '€0.50'],
+  ['GBP', '0.30', '£0.60'],
+  ['JPY', '31', '¥62'],
+  ['JPY', '0.1', '< ¥1'],
+]) {
+  fill(['1000', '2', rate]);
+  get('currency').value = code;
+  get('currency').listeners.change();
+  assert.equal(get('rate').value, rate);
+  assert.equal(get('rate-currency').textContent, code);
+  assert.equal(get('result-currency').textContent, code);
+  assert.ok(get('cost-results').hidden);
+  submit();
+  assert.equal(get('day-cost').textContent, expected);
+  assert.equal(get('day-energy').textContent, '2 kWh');
+}
+get('currency').value = 'USD';
+get('currency').listeners.change();
+assert.ok(get('cost-results').hidden);
+console.log('Electricity cost periods, currencies, validation, links, and redirect passed.');

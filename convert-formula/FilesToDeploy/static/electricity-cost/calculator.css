@@ -4,9 +4,9 @@
 .cost-wrap h2 { font-size: 1.55rem; }
 .cost-wrap footer { border-top: 1px solid #d5e4e0; margin-top: 1.5rem; padding-top: 1rem; }
 .cost-card { padding: clamp(.8rem, 4vw, 1.4rem); border: 1px solid #b8d3ce; border-radius: .65rem; background: #f7fbfa; }
-.cost-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem 1rem; }
+.cost-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem 1rem; }
 .cost-card label { font-weight: 600; }
-.cost-card input { display: block; width: 100%; min-height: 44px; margin-top: .25rem; padding: .45rem; border: 1px solid #638480; border-radius: .3rem; background: #fff; color: #172a27; font-size: 1.07rem; font-weight: normal; }
+.cost-card input, .cost-card select { display: block; width: 100%; min-height: 44px; margin-top: .25rem; padding: .45rem; border: 1px solid #638480; border-radius: .3rem; background: #fff; color: #172a27; font-size: 1.07rem; font-weight: normal; }
 .cost-card button { min-height: 44px; padding: .5rem 1.25rem; border: 0; border-radius: .3rem; background: #00695c; color: #fff; cursor: pointer; }
 .cost-card :focus-visible { outline: 3px solid #00695c; outline-offset: 3px; }
 .cost-card [aria-invalid="true"] { border-color: #a01825; }

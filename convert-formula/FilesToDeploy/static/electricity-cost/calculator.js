@@ -9,7 +9,7 @@
   const periods = [['day', 1], ['month', 30], ['year', 365]];
   const energy = new Intl.NumberFormat('en-US', { maximumFractionDigits: 4 });
   const scientific = new Intl.NumberFormat('en-US', { notation: 'scientific', maximumSignificantDigits: 4 });
-  const usd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
+  const currency = get('currency');
   let invalid;
 
   function read(id, label, max = Infinity) {
@@ -38,12 +38,28 @@
   function formatEnergy(n) {
     return (n > 0 && n < .0001 || n >= 1e9 ? scientific : energy).format(n) + ' kWh';
   }
-  function formatCost(n) {
-    if (n > 0 && n < .01) return '< $0.01';
-    return n >= 1e9 ? '$' + scientific.format(n) : usd.format(n);
+  function moneyFormatter(code) {
+    const options = { style: 'currency', currency: code };
+    const normal = new Intl.NumberFormat('en-US', options);
+    const large = new Intl.NumberFormat('en-US', { ...options, notation: 'scientific', maximumSignificantDigits: 4 });
+    const unit = 10 ** -normal.resolvedOptions().maximumFractionDigits;
+    return n => {
+      if (n > 0 && n < unit) return '< ' + normal.format(unit);
+      return (n >= 1e9 ? large : normal).format(n);
+    };
+  }
+  function syncCurrency() {
+    const code = currency.value || 'USD';
+    get('rate-currency').textContent = code;
+    get('result-currency').textContent = code;
   }
 
   form.addEventListener('input', clear);
+  currency.addEventListener('change', () => {
+    clear();
+    syncCurrency();
+  });
+  syncCurrency();
   form.addEventListener('submit', event => {
     event.preventDefault();
     clear();
@@ -52,6 +68,7 @@
       const hours = read('hours', 'hours per day', 24);
       const rate = read('rate', 'price per kWh');
       const daily = watts / 1000 * hours;
+      const formatCost = moneyFormatter(currency.value || 'USD');
       const totals = periods.map(([id, days]) => {
         const kwh = daily * days;
         const cost = kwh * rate;

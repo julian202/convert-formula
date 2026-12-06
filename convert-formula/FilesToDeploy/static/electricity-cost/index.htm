@@ -35,18 +35,37 @@
       <label for="hours">Hours per day
         <input id="hours" type="text" inputmode="decimal" placeholder="e.g. 2" required>
       </label>
-      <label for="rate">Price per kWh (USD)
+      <label for="currency">Currency
+        <select id="currency">
+          <option value="USD" selected>USD · US Dollar</option>
+          <option value="EUR">EUR · Euro</option>
+          <option value="GBP">GBP · British Pound</option>
+          <option value="CAD">CAD · Canadian Dollar</option>
+          <option value="AUD">AUD · Australian Dollar</option>
+          <option value="JPY">JPY · Japanese Yen</option>
+          <option value="CNY">CNY · Chinese Yuan</option>
+          <option value="INR">INR · Indian Rupee</option>
+          <option value="CHF">CHF · Swiss Franc</option>
+          <option value="MXN">MXN · Mexican Peso</option>
+          <option value="BRL">BRL · Brazilian Real</option>
+          <option value="COP">COP · Colombian Peso</option>
+          <option value="KRW">KRW · South Korean Won</option>
+          <option value="SGD">SGD · Singapore Dollar</option>
+          <option value="ZAR">ZAR · South African Rand</option>
+        </select>
+      </label>
+      <label for="rate">Price per kWh (<span id="rate-currency">USD</span>)
         <input id="rate" type="text" inputmode="decimal" placeholder="e.g. 0.16" aria-describedby="rate-hint" required>
       </label>
     </div>
-    <p class="cost-hint" id="rate-hint">If your bill lists 16¢ per kWh, enter 0.16. Leave out fixed monthly fees and enter numbers without thousands separators.</p>
+    <p class="cost-hint" id="rate-hint">Enter the rate from your bill in the selected currency, without the currency symbol, thousands separators, or fixed monthly fees. For example, enter 0.16 for 16 cents. Changing the currency does not convert the rate.</p>
     <button type="submit">Calculate</button>
     <p id="cost-error" class="cost-error" role="alert"></p>
     <div class="cost-status" id="cost-status" role="status" aria-atomic="true"></div>
     <div id="cost-results" hidden>
       <table>
         <caption>Estimated electricity use and cost</caption>
-        <thead><tr><th scope="col">Period</th><th scope="col">Energy</th><th scope="col">Cost (USD)</th></tr></thead>
+        <thead><tr><th scope="col">Period</th><th scope="col">Energy</th><th scope="col">Cost (<span id="result-currency">USD</span>)</th></tr></thead>
         <tbody>
           <tr><th scope="row">Day</th><td id="day-energy"></td><td id="day-cost"></td></tr>
           <tr><th scope="row">Month <small>(30 days)</small></th><td id="month-energy"></td><td id="month-cost"></td></tr>
