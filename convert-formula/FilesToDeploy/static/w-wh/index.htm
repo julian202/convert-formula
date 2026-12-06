@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -37,85 +37,74 @@
   // Property/Stream for this specific page:
   gtag('config', 'G-05ZVFRW7WE');
 </script>
+<link rel="stylesheet" href="/static/styles.css">
 <style>
-body { font-size: 120%; }
-div {text-align:center;margin: 22px;font-family: Arial,"Times New Roman",Georgia,Serif;}
-div.boxeddiv{
-	border-color: #73AD21;
-    border-style: solid;
-	border-width: thin;
-    border-radius: 5px;
-	max-width: 500px;
-    margin: auto;
-}
-div.numb{
-    margin: 8px;
-}
-input {text-align:center;font-size:1.3em;margin-bottom:5px;margin-top:5px;}
-input.result {padding-left: 1em;}
-.field-error {color: #a11b12; margin: 0 8px; font: 0.85em Arial, sans-serif;}
-.units {font-weight:bold;margin-right: 10px;margin-left: 5px;}
-.upper {margin-top: 0px;font-size: 155%;}
-.ad {margin: 40px;}
-.feedback{text-align:right;font-size: 1em}
+  .wh-wrap { max-width: 48rem; margin: 0 auto; padding: 1rem; }
+  .wh-header { background: #00695c; color: #fff; }
+  .wh-wrap h1 { font-size: clamp(1.75rem, 5vw, 2.5rem); line-height: 1.16; }
+  .wh-wrap h2 { font-size: 1.55rem; }
+  .wh-card { padding: clamp(.8rem, 4vw, 1.4rem); border: 1px solid #b8d3ce; border-radius: .65rem; background: #f7fbfa; }
+  .wh-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem 1rem; }
+  .wh-field label, .wh-result label { display: block; font-weight: 600; }
+  .wh-field input { width: 100%; min-height: 44px; margin-top: .25rem; padding: .45rem; border: 1px solid #638480; border-radius: .3rem; background: #fff; color: #172a27; font-size: 1.07rem; }
+  .wh-card button { min-height: 44px; margin-top: 1rem; border: 0; border-radius: .3rem; background: #00695c; color: #fff; padding: .5rem 1.25rem; cursor: pointer; }
+  .wh-card :focus-visible { outline: 3px solid #00695c; outline-offset: 3px; }
+  .wh-card [aria-invalid="true"] { border-color: #a01825; }
+  .wh-error { margin: .4rem 0 0; color: #921624; }
+  .wh-error:empty { display: none; }
+  .wh-result { margin-top: 1rem; padding: .8rem; border-left: .3rem solid #00695c; background: #e3f2ee; }
+  .wh-result input { display: block; width: 100%; padding: .25rem 0; background: transparent; border: 0; color: #153d35; font-size: clamp(1.3rem, 5vw, 1.85rem); font-weight: 600; }
+  .wh-result input::placeholder { color: #50645f; }
+  .wh-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+  .wh-wrap footer { border-top: 1px solid #d5e4e0; margin-top: 1.5rem; padding-top: 1rem; }
+  @media (max-width: 600px) { .wh-grid { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
-<div>
-<h1 class="upper">
-	<span>Convert W to Wh (Watts to Watthours)</span>
-</h1>	
-</div>
-<div>
-	<span>To convert <strong>W</strong> to <strong>Wh</strong>, you need to multiply the number of <strong>Watts</strong> by the number of <strong>hours</strong>:</span>
-</div>
-<div>
-	First, fill in this box with your <strong>Watts</strong>:
-</div>
-<div class=boxeddiv>
-	<div class=numb><input size="8" id="W" type="text" name="W" aria-label="Power in watts" aria-describedby="W-error"> <span class="units">W</span></div>
-	<p class="field-error" id="W-error"></p> 
-</div>
-<div>
-	<span>Then fill in this box with the duration in <strong>hours</strong> and click on <strong>Calculate</strong></span>
-</div>
-<div class=boxeddiv>
-	<div class=numb>Duration: <input size="8" id="hours" type="text" name="hours" aria-label="Duration in hours" aria-describedby="hours-error"> <span class="units">hours</span></div>
-	<p class="field-error" id="hours-error"></p>
-</div>
-<div>
-	<input type="submit" value="Calculate" onclick="convert();">
-</div>
-<div>
-	<input class=result size="14" id="Wh" type="text" name="Wh" aria-label="Energy in watt-hours" readonly> <span class="units">Wh</span>
-	<p class="field-error" id="result-error" role="status"></p> 
-</div>
-
-<p>Know your battery’s capacity? <a href="/battery-runtime">Estimate how long it will last or what size you need</a>.</p>
-
-<div>
-	<span> The formula is (W)*(h) = (Wh). For example, a device drawing 100 W for 2 hours uses 200 Wh of energy.</span>
-	<div><span> (Watthours is a measure of energy and watts is a unit of power. Power multiplied by time is enery).</span></div>
-</div>	
-<div class="ad">
-	
-</div>	
-<div>
-
-<div class="feedback"><p><a href="/about" lang="en">About</a></p>
-<p>
-Got feedback? email: <a href="mailto:suggestionsfeed@gmail.com?Subject=Convert-mAh-h">suggestionsfeed@gmail.com</a>
-</p>
-</div>	
-
-<div class="ad">
-	
-</div>
+<header class="wh-header">
+  <div class="wh-wrap">
+    <a href="/">Convert-Formula.com</a>
+    <h1>Watts to Wh Calculator</h1>
+  </div>
+</header>
+<main class="wh-wrap">
+  <p>Find how much energy a device uses. Enter its power in watts and how long it runs in hours.</p>
+  <noscript><p>Enable JavaScript to use the calculator, or multiply watts by hours.</p></noscript>
+  <form id="wh-calculator" class="wh-card" novalidate>
+    <div class="wh-grid">
+      <div class="wh-field">
+        <label for="W">Power (W)</label>
+        <input id="W" type="text" name="W" inputmode="decimal" placeholder="e.g. 100" aria-describedby="W-error" required>
+        <p id="W-error" class="wh-error"></p>
+      </div>
+      <div class="wh-field">
+        <label for="hours">Duration (hours)</label>
+        <input id="hours" type="text" name="hours" inputmode="decimal" placeholder="e.g. 2" aria-describedby="hours-error" required>
+        <p id="hours-error" class="wh-error"></p>
+      </div>
+    </div>
+    <button type="submit">Calculate</button>
+    <p id="result-error" class="wh-error" role="alert"></p>
+    <div class="wh-result">
+      <label for="Wh">Energy (Wh)</label>
+      <input id="Wh" type="text" name="Wh" placeholder="Not calculated yet" readonly>
+      <span id="result-announcement" class="wh-sr-only" role="status" aria-atomic="true"></span>
+    </div>
+  </form>
+  <section aria-labelledby="wh-formula">
+    <h2 id="wh-formula">How to convert watts to watt-hours</h2>
+    <p><strong>Energy (Wh) = power (W) × time (hours).</strong></p>
+    <p>A device drawing 100 W for 2 hours uses <strong>200 Wh</strong>. Watts measure how fast the device uses energy; watt-hours measure how much it uses over time.</p>
+    <p>Know your battery’s capacity? <a href="/battery-runtime">Estimate how long it will last or what size you need</a>.</p>
+  </section>
+  <footer><a href="/">All calculators</a> · <a href="/about">About</a> · <a href="mailto:suggestionsfeed@gmail.com?Subject=Convert-mAh-h">Send feedback</a></footer>
+</main>
 <script>
 	function convert() {
 		const wattsField = document.getElementById("W");
 		const hoursField = document.getElementById("hours");
 		const output = document.getElementById("Wh");
+		const announcement = document.getElementById("result-announcement");
 		const resultError = document.getElementById("result-error");
 
 		function readNumber(field, errorId, name) {
@@ -135,6 +124,7 @@ Got feedback? email: <a href="mailto:suggestionsfeed@gmail.com?Subject=Convert-m
 		}
 
 		output.value = "";
+		announcement.textContent = "";
 		resultError.textContent = "";
 		const watts = readNumber(wattsField, "W-error", "power in watts");
 		const hours = readNumber(hoursField, "hours-error", "duration in hours");
@@ -153,7 +143,13 @@ Got feedback? email: <a href="mailto:suggestionsfeed@gmail.com?Subject=Convert-m
 		const rounded = Number(precision);
 		const formatted = Number.isFinite(rounded) ? String(rounded) : precision;
 		output.value = (watts.usesComma || hours.usesComma) ? formatted.replace(".", ",") : formatted;
+		announcement.textContent = output.value + " watt-hours";
 	}
+
+	document.getElementById("wh-calculator").addEventListener("submit", function (event) {
+		event.preventDefault();
+		convert();
+	});
 
 	for (const id of ["W", "hours"]) {
 		const field = document.getElementById(id);
@@ -161,18 +157,10 @@ Got feedback? email: <a href="mailto:suggestionsfeed@gmail.com?Subject=Convert-m
 			field.removeAttribute("aria-invalid");
 			document.getElementById(id + "-error").textContent = "";
 			document.getElementById("Wh").value = "";
+			document.getElementById("result-announcement").textContent = "";
 			document.getElementById("result-error").textContent = "";
 		});
 	}
-
-  /// Old Google Universal Analytics////////
-  //W-Wh
-  //(function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
-  //(i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
-  //m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
-  //})(window,document,'script','https://www.google-analytics.com/analytics.js','ga');
-  //ga('create', 'UA-35951944-23', 'auto');
-  //ga('send', 'pageview');
 </script>
 </body>
 </html>

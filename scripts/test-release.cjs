@@ -26,9 +26,15 @@ const html = fs.readFileSync(path.join(site, routes['/w-wh']), 'utf8');
 const script = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)]
   .map(match => match[1]).find(code => /\bfunction convert\(/.test(code));
 assert.ok(script, 'Missing calculator script');
-const onclick = html.match(/onclick="([^"]+)"/)?.[1];
-assert.equal(onclick, 'convert();', 'Calculate button must run the tested function');
-const ids = ['W', 'hours', 'Wh', 'W-error', 'hours-error', 'result-error'];
+assert.match(html, /<form id="wh-calculator"/);
+assert.match(html, /<button type="submit">Calculate<\/button>/);
+for (const route of ['/w-wh', '/battery-bank', '/battery-runtime']) {
+  const page = fs.readFileSync(path.join(site, routes[route]), 'utf8');
+  assert.ok(page.includes('https://www.googletagmanager.com/gtag/js?id=G-H2GV6PCN36'), route);
+  assert.ok(page.includes("gtag('config', 'G-H2GV6PCN36');"), route);
+}
+assert.ok(html.includes("gtag('config', 'G-05ZVFRW7WE');"));
+const ids = ['wh-calculator', 'W', 'hours', 'Wh', 'W-error', 'hours-error', 'result-error', 'result-announcement'];
 for (const id of ids) assert.ok(html.includes('id="' + id + '"'), 'Missing element: ' + id);
 for (const [w, h, result, error] of [
   ['100', '2', '200', ''],
@@ -42,13 +48,17 @@ for (const [w, h, result, error] of [
 ]) {
   const fields = Object.fromEntries(ids.map(id => [id, {
     value: '', textContent: '', setAttribute() {}, removeAttribute() {},
-    addEventListener() {}, focus() {},
+    listeners: {}, addEventListener(type, fn) { this.listeners[type] = fn; }, focus() {},
   }]));
   fields.W.value = w;
   fields.hours.value = h;
-  vm.runInNewContext(script + '\n' + onclick, {
+  vm.runInNewContext(script, {
     document: { getElementById: id => fields[id] },
   }, { timeout: 1000 });
+  let prevented = false;
+  fields['wh-calculator'].listeners.submit({ preventDefault() { prevented = true; } });
+  assert.equal(prevented, true);
+  assert.equal(fields['result-announcement'].textContent, result ? result + ' watt-hours' : '');
   assert.equal(fields.Wh.value, result, w + ' × ' + h);
   assert.equal(fields['W-error'].textContent + fields['hours-error'].textContent +
     fields['result-error'].textContent, error, 'Inline feedback: ' + w + ' × ' + h);
