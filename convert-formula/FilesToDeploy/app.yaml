@@ -61,6 +61,13 @@ handlers:
   secure: always
   redirect_http_response_code: 301
 
+- url: /solar-battery-recharge-time$
+  static_files: static/solar-battery-recharge-time/index.htm
+  upload: static/solar-battery-recharge-time/index.htm
+  mime_type: text/html; charset=UTF-8
+  secure: always
+  redirect_http_response_code: 301
+
 - url: /battery-charge-time$
   static_files: static/battery-charge-time/index.htm
   upload: static/battery-charge-time/index.htm

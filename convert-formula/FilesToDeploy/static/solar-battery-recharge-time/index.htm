@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Solar Battery Recharge Time Calculator | Convert Formula</title>
+  <meta name="description" content="Estimate how many days solar panels need to recharge a battery from capacity, charge levels, panel watts, daily peak sun hours, and charging losses.">
+  <link rel="canonical" href="https://convert-formula.com/solar-battery-recharge-time">
+  <link rel="stylesheet" href="/static/styles.css">
+  <link rel="stylesheet" href="/static/solar-battery-recharge-time/calculator.css">
+  <script defer src="/static/solar-battery-recharge-time/calculator.js"></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-H2GV6PCN36"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-H2GV6PCN36');
+  </script>
+</head>
+<body>
+<header class="solar-header">
+  <div class="solar-wrap">
+    <a href="/">Convert-Formula.com</a>
+    <h1>Solar Battery Recharge Time Calculator</h1>
+  </div>
+</header>
+<main class="solar-wrap">
+  <p>Estimate how many days your solar panels will need to bring a battery from its current charge to your target.</p>
+  <noscript><p>Enable JavaScript to use the calculator, or use the formulas below.</p></noscript>
+  <form id="solar-calculator" class="solar-card" novalidate>
+    <fieldset>
+      <legend>Battery</legend>
+      <div class="solar-grid">
+        <label for="unit">Capacity unit
+          <select id="unit">
+            <option value="wh">Watt-hours (Wh)</option>
+            <option value="ah">Amp-hours (Ah)</option>
+          </select>
+        </label>
+        <label for="capacity">Rated capacity (<span id="capacity-unit">Wh</span>)
+          <input id="capacity" type="text" inputmode="decimal" required>
+        </label>
+        <label for="volts" id="volts-field" hidden>Nominal battery voltage (V)
+          <input id="volts" type="text" inputmode="decimal" required disabled>
+        </label>
+        <label for="start">Starting charge (%)
+          <input id="start" type="text" inputmode="decimal" value="20" required>
+        </label>
+        <label for="target">Target charge (%)
+          <input id="target" type="text" inputmode="decimal" value="80" required>
+        </label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Solar input</legend>
+      <div class="solar-grid">
+        <label for="watts">Total panel power (W)
+          <input id="watts" type="text" inputmode="decimal" placeholder="e.g. 200" required>
+        </label>
+        <label for="sun">Peak sun hours per day
+          <input id="sun" type="text" inputmode="decimal" placeholder="e.g. 4" required aria-describedby="sun-hint">
+        </label>
+        <label for="efficiency">Overall charging efficiency (%)
+          <input id="efficiency" type="text" inputmode="decimal" value="75" required aria-describedby="efficiency-hint">
+        </label>
+      </div>
+      <p class="solar-hint" id="sun-hint">Peak sun hours are an estimate of daily sunlight expressed as equivalent hours of full-strength sun, not the number of daylight hours.</p>
+      <p class="solar-hint" id="efficiency-hint">75% is an editable starting assumption: 25% of the ideal panel energy is lost before it is stored. Use measured efficiency if you know it.</p>
+    </fieldset>
+    <button type="submit">Calculate</button>
+    <p id="solar-error" class="solar-error" role="alert"></p>
+    <div id="solar-result" class="solar-result" role="status" aria-atomic="true"></div>
+  </form>
+  <section aria-labelledby="solar-formula">
+    <h2 id="solar-formula">How the estimate works</h2>
+    <ul>
+      <li><strong>Energy to add (Wh)</strong> = rated battery capacity in Wh × (target % − starting %) ÷ 100. For an Ah rating, multiply Ah by the battery’s nominal voltage to get Wh.</li>
+      <li><strong>Energy stored per day (Wh)</strong> = total panel watts × peak sun hours per day × efficiency ÷ 100.</li>
+      <li><strong>Estimated days</strong> = energy to add ÷ daily energy stored.</li>
+    </ul>
+    <p>A 1,000 Wh battery charging from 20% to 80% needs 600 Wh. A 200 W array with 4 peak sun hours and 75% efficiency also stores about 600 Wh per day, so the estimate is <strong>1 day</strong>.</p>
+    <p>This assumes similar sunlight each day and no devices drawing power from the battery during charging. Shade, clouds, panel angle, charging limits, and slower charging near full can extend the actual time. A fraction of a day is a share of the expected daily solar energy, not a countdown in clock hours.</p>
+    <p>Using a charger rated in amps instead of solar panels? Try the <a href="/battery-charge-time">Battery Charge Time Calculator</a>.</p>
+  </section>
+  <footer><a href="/">All calculators</a> · <a href="/about">About</a></footer>
+</main>
+</body>
+</html>

@@ -25,6 +25,9 @@ check_route() {
 check_route / index.htm
 check_route /w-wh static/w-wh/index.htm
 check_route /about static/about/index.htm
+check_route /solar-battery-recharge-time static/solar-battery-recharge-time/index.htm
+check_route /static/solar-battery-recharge-time/calculator.js static/solar-battery-recharge-time/calculator.js
+check_route /static/solar-battery-recharge-time/calculator.css static/solar-battery-recharge-time/calculator.css
 check_route /battery-charge-time static/battery-charge-time/index.htm
 check_route /mah-wh static/mah-wh/index.htm
 check_route /mah-wh/es static/mah-wh/index_es.htm
