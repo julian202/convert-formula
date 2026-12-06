@@ -8,6 +8,7 @@ const routes = {
   '/': 'index.htm',
   '/w-wh': 'static/w-wh/index.htm',
   '/about': 'static/about/index.htm',
+  '/electricity-cost': 'static/electricity-cost/index.htm',
   '/battery-bank': 'static/battery-bank/index.htm',
   '/battery-runtime': 'static/battery-runtime/index.htm',
   '/battery-charge-time': 'static/battery-charge-time/index.htm',
@@ -28,7 +29,7 @@ const script = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)]
 assert.ok(script, 'Missing calculator script');
 assert.match(html, /<form id="wh-calculator"/);
 assert.match(html, /<button type="submit">Calculate<\/button>/);
-for (const route of ['/w-wh', '/battery-bank', '/battery-runtime']) {
+for (const route of ['/w-wh', '/battery-bank', '/battery-runtime', '/electricity-cost']) {
   const page = fs.readFileSync(path.join(site, routes[route]), 'utf8');
   assert.ok(page.includes('https://www.googletagmanager.com/gtag/js?id=G-H2GV6PCN36'), route);
   assert.ok(page.includes("gtag('config', 'G-H2GV6PCN36');"), route);
@@ -86,3 +87,5 @@ handleRequest({ method: 'GET', url: '/mah-wh/sp/unrelated' }, {
   end() {},
 });
 console.log('Legacy Spanish URLs redirect directly to the canonical calculator.');
+
+require('./test-electricity-cost.cjs');

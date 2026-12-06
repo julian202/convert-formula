@@ -34,6 +34,9 @@ check_route /static/mah-wh/calculator.css static/mah-wh/calculator.css
 check_route /battery-runtime static/battery-runtime/index.htm
 check_route /static/battery-runtime/calculator.js static/battery-runtime/calculator.js
 check_route /static/battery-runtime/calculator.css static/battery-runtime/calculator.css
+check_route /electricity-cost static/electricity-cost/index.htm
+check_route /static/electricity-cost/calculator.js static/electricity-cost/calculator.js
+check_route /static/electricity-cost/calculator.css static/electricity-cost/calculator.css
 check_route /battery-bank static/battery-bank/index.htm
 check_route /static/battery-bank/calculator.js static/battery-bank/calculator.js
 check_route /static/battery-bank/calculator.css static/battery-bank/calculator.css

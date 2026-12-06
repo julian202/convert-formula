@@ -40,6 +40,13 @@ handlers:
   secure: always  
   redirect_http_response_code: 301
 
+- url: /electricity-cost$
+  static_files: static/electricity-cost/index.htm
+  upload: static/electricity-cost/index.htm
+  mime_type: text/html; charset=UTF-8
+  secure: always
+  redirect_http_response_code: 301
+
 - url: /battery-bank$
   static_files: static/battery-bank/index.htm
   upload: static/battery-bank/index.htm

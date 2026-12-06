@@ -1,5 +1,6 @@
 {
   "/wavenumber-wavelength": "static/wavenumber-wavelength/index.htm",
+  "/electricity-cost": "static/electricity-cost/index.htm",
   "/battery-bank": "static/battery-bank/index.htm",
   "/battery-runtime": "static/battery-runtime/index.htm",
   "/battery-charge-time": "static/battery-charge-time/index.htm",

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Appliance Electricity Cost Calculator | Convert Formula</title>
+  <meta name="description" content="Estimate how much electricity an appliance uses and costs per day, month, and year from watts, hours per day, and your electricity price per kWh.">
+  <link rel="canonical" href="https://convert-formula.com/electricity-cost">
+  <link rel="stylesheet" href="/static/styles.css">
+  <link rel="stylesheet" href="/static/electricity-cost/calculator.css">
+  <script defer src="/static/electricity-cost/calculator.js"></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-H2GV6PCN36"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-H2GV6PCN36');
+  </script>
+</head>
+<body>
+<header class="cost-header">
+  <div class="cost-wrap">
+    <a href="/">Convert-Formula.com</a>
+    <h1>Appliance Electricity Cost Calculator</h1>
+  </div>
+</header>
+<main class="cost-wrap">
+  <p>Find out how much electricity an appliance uses and what it costs to run. Enter its average power draw, how long you use it each day, and the price of electricity on your bill.</p>
+  <noscript><p>Enable JavaScript to use the calculator, or use the formulas below.</p></noscript>
+  <form id="cost-calculator" class="cost-card" novalidate>
+    <div class="cost-grid">
+      <label for="watts">Average power (W)
+        <input id="watts" type="text" inputmode="decimal" placeholder="e.g. 1500" required>
+      </label>
+      <label for="hours">Hours per day
+        <input id="hours" type="text" inputmode="decimal" placeholder="e.g. 2" required>
+      </label>
+      <label for="rate">Price per kWh (USD)
+        <input id="rate" type="text" inputmode="decimal" placeholder="e.g. 0.16" aria-describedby="rate-hint" required>
+      </label>
+    </div>
+    <p class="cost-hint" id="rate-hint">If your bill lists 16¢ per kWh, enter 0.16. Leave out fixed monthly fees and enter numbers without thousands separators.</p>
+    <button type="submit">Calculate</button>
+    <p id="cost-error" class="cost-error" role="alert"></p>
+    <div class="cost-status" id="cost-status" role="status" aria-atomic="true"></div>
+    <div id="cost-results" hidden>
+      <table>
+        <caption>Estimated electricity use and cost</caption>
+        <thead><tr><th scope="col">Period</th><th scope="col">Energy</th><th scope="col">Cost (USD)</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Day</th><td id="day-energy"></td><td id="day-cost"></td></tr>
+          <tr><th scope="row">Month <small>(30 days)</small></th><td id="month-energy"></td><td id="month-cost"></td></tr>
+          <tr><th scope="row">Year <small>(365 days)</small></th><td id="year-energy"></td><td id="year-cost"></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </form>
+  <section aria-labelledby="cost-formula">
+    <h2 id="cost-formula">How to estimate electricity cost</h2>
+    <p><strong>Daily energy (kWh)</strong> = watts × hours per day ÷ 1,000. <strong>Daily cost</strong> = daily kWh × price per kWh.</p>
+    <p>A 1,500 W heater running at full power for 2 hours a day uses 3 kWh per day. At $0.16 per kWh, that’s <strong>$0.48 per day, $14.40 per 30-day month, and $175.20 per year</strong>.</p>
+    <p>This estimate assumes the same use and rate each day. For a fridge, air conditioner, or other appliance that cycles on and off, use its measured average draw or the time it actually runs at the power you enter.</p>
+    <p>Only need the energy for one run? Use the <a href="/w-wh">Watts to Wh calculator</a>.</p>
+  </section>
+  <footer><a href="/">All calculators</a> · <a href="/about">About</a></footer>
+</main>
+</body>
+</html>
