@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Powerbank-Laderechner | Convert Formula</title>
+  <meta name="description" content="Schätze, wie oft eine volle Powerbank dein Handy von 0 % auf 100 % laden kann. Gib die Kapazität beider Akkus in Wh oder in mAh mit der jeweiligen Nennspannung ein.">
+  <link rel="canonical" href="https://convert-formula.com/power-bank-charges/de">
+  <link rel="alternate" hreflang="en" href="https://convert-formula.com/power-bank-charges">
+  <link rel="alternate" hreflang="es" href="https://convert-formula.com/power-bank-charges/es">
+  <link rel="alternate" hreflang="de" href="https://convert-formula.com/power-bank-charges/de">
+  <link rel="alternate" hreflang="x-default" href="https://convert-formula.com/power-bank-charges">
+  <link rel="stylesheet" href="/static/styles.css">
+  <link rel="stylesheet" href="/static/power-bank-charges/calculator.css">
+  <script defer src="/static/power-bank-charges/calculator.js"></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-H2GV6PCN36"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-H2GV6PCN36');
+  </script>
+</head>
+<body>
+<header class="power-bank-header">
+  <div class="power-bank-wrap">
+    <a href="/">Convert-Formula.com</a>
+    <h1>Powerbank-Laderechner</h1>
+  </div>
+</header>
+<main class="power-bank-wrap">
+  <nav class="power-bank-languages" aria-label="Sprachen">
+    <a href="/power-bank-charges" lang="en" hreflang="en">English</a>
+    <a href="/power-bank-charges/es" lang="es" hreflang="es">Español</a>
+    <a href="/power-bank-charges/de" lang="de" hreflang="de" aria-current="page">Deutsch</a>
+  </nav>
+  <h2>Wie oft kann eine Powerbank mein Handy laden?</h2>
+  <p>Schätze, wie oft eine volle Powerbank dein Handy von 0 % auf 100 % laden kann. Gib die Kapazität beider Akkus in Wh oder in mAh mit der jeweiligen Nennspannung ein.</p>
+  <noscript><p>Aktiviere JavaScript für den Rechner oder verwende die Formel weiter unten.</p></noscript>
+  <form id="power-bank-calculator" class="power-bank-card" novalidate
+        data-capacity-error="Gib eine Akkukapazität größer als null ein."
+        data-voltage-error="Gib eine Nennspannung größer als null ein."
+        data-efficiency-error="Gib einen Wirkungsgrad über 0 % und höchstens 100 % ein."
+        data-range-error="Diese Werte liegen außerhalb des Rechenbereichs."
+        data-full-label="Geschätzte vollständige Ladungen"
+        data-additional-label="Anteil der nächsten Ladung"
+        data-equivalent-label="Ladungen als Dezimalzahl"
+        data-usable-label="Energie für den Handy-Akku"
+        data-phone-label="Kapazität des Handy-Akkus">
+    <fieldset>
+      <legend>Powerbank</legend>
+      <div class="power-bank-grid">
+        <label for="bank-unit">Kapazitätseinheit
+          <select id="bank-unit" aria-describedby="bank-hint">
+            <option value="wh">Wattstunden (Wh)</option>
+            <option value="mah">Milliamperestunden (mAh)</option>
+          </select>
+        </label>
+        <label for="bank-amount">Akkukapazität (<span id="bank-suffix">Wh</span>)
+          <input id="bank-amount" type="text" inputmode="decimal" required aria-describedby="bank-hint decimal-hint power-bank-error">
+        </label>
+        <label for="bank-volts" id="bank-volts-field" hidden>Nennspannung des Akkus (V)
+          <input id="bank-volts" type="text" inputmode="decimal" required disabled aria-describedby="bank-hint decimal-hint power-bank-error">
+        </label>
+      </div>
+      <p class="power-bank-hint" id="bank-hint">Verwende die aufgedruckte Kapazität des internen Akkus. Nutze nicht die separat angegebene USB-Ausgangskapazität bei 5 V, denn darin sind bereits Verluste berücksichtigt.</p>
+    </fieldset>
+    <fieldset>
+      <legend>Handy-Akku</legend>
+      <div class="power-bank-grid">
+        <label for="phone-unit">Kapazitätseinheit
+          <select id="phone-unit" aria-describedby="phone-hint">
+            <option value="wh">Wattstunden (Wh)</option>
+            <option value="mah">Milliamperestunden (mAh)</option>
+          </select>
+        </label>
+        <label for="phone-amount">Akkukapazität (<span id="phone-suffix">Wh</span>)
+          <input id="phone-amount" type="text" inputmode="decimal" required aria-describedby="phone-hint decimal-hint power-bank-error">
+        </label>
+        <label for="phone-volts" id="phone-volts-field" hidden>Nennspannung des Akkus (V)
+          <input id="phone-volts" type="text" inputmode="decimal" required disabled aria-describedby="phone-hint decimal-hint power-bank-error">
+        </label>
+      </div>
+      <p class="power-bank-hint" id="phone-hint">Verwende die Nennspannung des Handy-Akkus, nicht die Spannung des USB-Ladegeräts. Ist die Kapazität in Wh angegeben, kannst du sie direkt eingeben.</p>
+    </fieldset>
+    <fieldset>
+      <legend>Gesamtwirkungsgrad beim Laden (%)</legend>
+      <div class="power-bank-grid">
+        <input id="efficiency" type="text" inputmode="decimal" value="70" required
+               aria-label="Gesamtwirkungsgrad beim Laden (%)" aria-describedby="efficiency-hint decimal-hint power-bank-error">
+      </div>
+      <p class="power-bank-hint" id="efficiency-hint">70 % ist ein einstellbarer Beispielwert. Er geht davon aus, dass 30 % der Energie der Powerbank auf dem Weg in den Handy-Akku verloren gehen.</p>
+    </fieldset>
+    <p id="decimal-hint">Verwende ein Dezimalkomma oder einen Dezimalpunkt, aber keine Tausendertrennzeichen.</p>
+    <button type="submit">Berechnen</button>
+    <p id="power-bank-error" class="power-bank-error" role="alert"></p>
+    <div id="power-bank-result" class="power-bank-result" role="status" aria-atomic="true"></div>
+  </form>
+  <section aria-labelledby="power-bank-method">
+    <h2 id="power-bank-method">So wird die Ladezahl geschätzt</h2>
+    <p>Ladungen als Dezimalzahl = Wh der Powerbank × Wirkungsgrad ÷ 100 ÷ Wh des Handy-Akkus. Für beide Akkus gilt: Wh = mAh × Nennspannung ÷ 1000.</p>
+    <p>Beispiel: 10.000 mAh bei 3,7 V sind 37 Wh und 5000 mAh bei 3,85 V sind 19,25 Wh. Bei 70 % Wirkungsgrad sind das rund 1,35 Ladungen: eine volle Ladung und etwa 35 % der nächsten.</p>
+    <p>Das tatsächliche Ergebnis hängt von Ladeverlusten, Akkualter, Temperatur und der Handynutzung während des Ladens ab. Ein Wert unter eins bedeutet, dass die Powerbank ein leeres Handy nur teilweise laden kann.</p>
+    <p><a href="/mah-wh/de">Zwischen mAh und Wh umrechnen</a></p>
+  </section>
+  <footer><a href="/">Alle Rechner</a></footer>
+</main>
+</body>
+</html>

@@ -12,6 +12,9 @@ const routes = {
   '/battery-bank': 'static/battery-bank/index.htm',
   '/battery-runtime': 'static/battery-runtime/index.htm',
   '/solar-battery-recharge-time': 'static/solar-battery-recharge-time/index.htm',
+  '/power-bank-charges': 'static/power-bank-charges/index.htm',
+  '/power-bank-charges/es': 'static/power-bank-charges/index_es.htm',
+  '/power-bank-charges/de': 'static/power-bank-charges/index_de.htm',
   '/battery-charge-time': 'static/battery-charge-time/index.htm',
   '/mah-wh': 'static/mah-wh/index.htm',
   '/mah-wh/es': 'static/mah-wh/index_es.htm',
@@ -91,3 +94,4 @@ console.log('Legacy Spanish URLs redirect directly to the canonical calculator.'
 
 require('./test-electricity-cost.cjs');
 require('./test-solar-recharge.cjs');
+require('./test-power-bank-charges.cjs');

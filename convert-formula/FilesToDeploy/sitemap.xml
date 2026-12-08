@@ -429,4 +429,31 @@
     <lastmod>2026-12-06</lastmod>
     <priority>0.8</priority>
   </url>
+  <url>
+    <loc>https://convert-formula.com/power-bank-charges</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://convert-formula.com/power-bank-charges"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://convert-formula.com/power-bank-charges/es"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://convert-formula.com/power-bank-charges/de"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://convert-formula.com/power-bank-charges"/>
+  </url>
+  <url>
+    <loc>https://convert-formula.com/power-bank-charges/es</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://convert-formula.com/power-bank-charges"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://convert-formula.com/power-bank-charges/es"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://convert-formula.com/power-bank-charges/de"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://convert-formula.com/power-bank-charges"/>
+  </url>
+  <url>
+    <loc>https://convert-formula.com/power-bank-charges/de</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://convert-formula.com/power-bank-charges"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://convert-formula.com/power-bank-charges/es"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://convert-formula.com/power-bank-charges/de"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://convert-formula.com/power-bank-charges"/>
+  </url>
 </urlset>

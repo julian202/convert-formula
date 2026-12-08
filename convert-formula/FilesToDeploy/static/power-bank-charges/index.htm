@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Power Bank Charge Calculator | Convert Formula</title>
+  <meta name="description" content="Estimate how many times a fully charged power bank can recharge your phone from 0% to 100%. Enter each battery’s capacity in Wh or in mAh with its nominal voltage.">
+  <link rel="canonical" href="https://convert-formula.com/power-bank-charges">
+  <link rel="alternate" hreflang="en" href="https://convert-formula.com/power-bank-charges">
+  <link rel="alternate" hreflang="es" href="https://convert-formula.com/power-bank-charges/es">
+  <link rel="alternate" hreflang="de" href="https://convert-formula.com/power-bank-charges/de">
+  <link rel="alternate" hreflang="x-default" href="https://convert-formula.com/power-bank-charges">
+  <link rel="stylesheet" href="/static/styles.css">
+  <link rel="stylesheet" href="/static/power-bank-charges/calculator.css">
+  <script defer src="/static/power-bank-charges/calculator.js"></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-H2GV6PCN36"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-H2GV6PCN36');
+  </script>
+</head>
+<body>
+<header class="power-bank-header">
+  <div class="power-bank-wrap">
+    <a href="/">Convert-Formula.com</a>
+    <h1>Power Bank Charge Calculator</h1>
+  </div>
+</header>
+<main class="power-bank-wrap">
+  <nav class="power-bank-languages" aria-label="Languages">
+    <a href="/power-bank-charges" lang="en" hreflang="en" aria-current="page">English</a>
+    <a href="/power-bank-charges/es" lang="es" hreflang="es">Español</a>
+    <a href="/power-bank-charges/de" lang="de" hreflang="de">Deutsch</a>
+  </nav>
+  <h2>How many times will a power bank charge my phone?</h2>
+  <p>Estimate how many times a fully charged power bank can recharge your phone from 0% to 100%. Enter each battery’s capacity in Wh or in mAh with its nominal voltage.</p>
+  <noscript><p>Enable JavaScript to use the calculator, or use the formula below.</p></noscript>
+  <form id="power-bank-calculator" class="power-bank-card" novalidate
+        data-capacity-error="Enter a battery capacity greater than zero."
+        data-voltage-error="Enter a nominal voltage greater than zero."
+        data-efficiency-error="Enter an efficiency greater than 0% and at most 100%."
+        data-range-error="These values are outside the calculator’s range."
+        data-full-label="Estimated full charges"
+        data-additional-label="Of the next charge"
+        data-equivalent-label="Charge equivalents"
+        data-usable-label="Energy reaching the phone"
+        data-phone-label="Phone battery capacity">
+    <fieldset>
+      <legend>Power bank</legend>
+      <div class="power-bank-grid">
+        <label for="bank-unit">Capacity unit
+          <select id="bank-unit" aria-describedby="bank-hint">
+            <option value="wh">Watt-hours (Wh)</option>
+            <option value="mah">Milliamp-hours (mAh)</option>
+          </select>
+        </label>
+        <label for="bank-amount">Battery capacity (<span id="bank-suffix">Wh</span>)
+          <input id="bank-amount" type="text" inputmode="decimal" required aria-describedby="bank-hint decimal-hint power-bank-error">
+        </label>
+        <label for="bank-volts" id="bank-volts-field" hidden>Nominal battery voltage (V)
+          <input id="bank-volts" type="text" inputmode="decimal" required disabled aria-describedby="bank-hint decimal-hint power-bank-error">
+        </label>
+      </div>
+      <p class="power-bank-hint" id="bank-hint">Use the power bank’s internal battery capacity printed on the label. Do not use a separate USB output or rated output capacity at 5 V; it already reflects some losses.</p>
+    </fieldset>
+    <fieldset>
+      <legend>Phone battery</legend>
+      <div class="power-bank-grid">
+        <label for="phone-unit">Capacity unit
+          <select id="phone-unit" aria-describedby="phone-hint">
+            <option value="wh">Watt-hours (Wh)</option>
+            <option value="mah">Milliamp-hours (mAh)</option>
+          </select>
+        </label>
+        <label for="phone-amount">Battery capacity (<span id="phone-suffix">Wh</span>)
+          <input id="phone-amount" type="text" inputmode="decimal" required aria-describedby="phone-hint decimal-hint power-bank-error">
+        </label>
+        <label for="phone-volts" id="phone-volts-field" hidden>Nominal battery voltage (V)
+          <input id="phone-volts" type="text" inputmode="decimal" required disabled aria-describedby="phone-hint decimal-hint power-bank-error">
+        </label>
+      </div>
+      <p class="power-bank-hint" id="phone-hint">Use the phone battery’s nominal voltage from its specifications, not the voltage of the USB charger. If either battery lists Wh, you can enter that directly.</p>
+    </fieldset>
+    <fieldset>
+      <legend>Overall charging efficiency (%)</legend>
+      <div class="power-bank-grid">
+        <input id="efficiency" type="text" inputmode="decimal" value="70" required
+               aria-label="Overall charging efficiency (%)" aria-describedby="efficiency-hint decimal-hint power-bank-error">
+      </div>
+      <p class="power-bank-hint" id="efficiency-hint">70% is an editable example, not a guarantee. It assumes 30% of the power bank’s internal energy is lost on the way to the phone battery.</p>
+    </fieldset>
+    <p id="decimal-hint">Use a decimal point or comma, but no thousands separators.</p>
+    <button type="submit">Calculate</button>
+    <p id="power-bank-error" class="power-bank-error" role="alert"></p>
+    <div id="power-bank-result" class="power-bank-result" role="status" aria-atomic="true"></div>
+  </form>
+  <section aria-labelledby="power-bank-method">
+    <h2 id="power-bank-method">How the estimate works</h2>
+    <p>Charge equivalents = power bank Wh × efficiency ÷ 100 ÷ phone battery Wh. For either battery, Wh = mAh × nominal voltage ÷ 1,000.</p>
+    <p>Example: 10,000 mAh at 3.7 V is 37 Wh, and a 5,000 mAh phone at 3.85 V is 19.25 Wh. At 70% efficiency, the estimate is 1.35 charge equivalents: one full charge and about 35% of the next.</p>
+    <p>The actual result depends on charging losses, battery age, temperature, and whether you use the phone while it charges. An estimate below one means the bank can only give the phone a partial charge from empty.</p>
+    <p><a href="/mah-wh">Convert between mAh and Wh</a></p>
+  </section>
+  <footer><a href="/">All calculators</a></footer>
+</main>
+</body>
+</html>

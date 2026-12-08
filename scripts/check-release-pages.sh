@@ -28,6 +28,12 @@ check_route /about static/about/index.htm
 check_route /solar-battery-recharge-time static/solar-battery-recharge-time/index.htm
 check_route /static/solar-battery-recharge-time/calculator.js static/solar-battery-recharge-time/calculator.js
 check_route /static/solar-battery-recharge-time/calculator.css static/solar-battery-recharge-time/calculator.css
+check_route /power-bank-charges static/power-bank-charges/index.htm
+check_route /power-bank-charges/es static/power-bank-charges/index_es.htm
+check_route /power-bank-charges/de static/power-bank-charges/index_de.htm
+check_route /static/power-bank-charges/calculator.js static/power-bank-charges/calculator.js
+check_route /static/power-bank-charges/calculator.css static/power-bank-charges/calculator.css
+check_route /sitemap.xml sitemap.xml
 check_route /battery-charge-time static/battery-charge-time/index.htm
 check_route /mah-wh static/mah-wh/index.htm
 check_route /mah-wh/es static/mah-wh/index_es.htm

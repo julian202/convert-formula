@@ -68,6 +68,27 @@ handlers:
   secure: always
   redirect_http_response_code: 301
 
+- url: /power-bank-charges$
+  static_files: static/power-bank-charges/index.htm
+  upload: static/power-bank-charges/index.htm
+  mime_type: text/html; charset=UTF-8
+  secure: always
+  redirect_http_response_code: 301
+
+- url: /power-bank-charges/es$
+  static_files: static/power-bank-charges/index_es.htm
+  upload: static/power-bank-charges/index_es.htm
+  mime_type: text/html; charset=UTF-8
+  secure: always
+  redirect_http_response_code: 301
+
+- url: /power-bank-charges/de$
+  static_files: static/power-bank-charges/index_de.htm
+  upload: static/power-bank-charges/index_de.htm
+  mime_type: text/html; charset=UTF-8
+  secure: always
+  redirect_http_response_code: 301
+
 - url: /battery-charge-time$
   static_files: static/battery-charge-time/index.htm
   upload: static/battery-charge-time/index.htm

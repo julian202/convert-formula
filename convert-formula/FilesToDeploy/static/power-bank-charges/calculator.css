@@ -1,0 +1,28 @@
+.power-bank-wrap { max-width: 48rem; margin: 0 auto; padding: 1rem; }
+.power-bank-header { background: #00695c; color: #fff; }
+.power-bank-wrap h1 { font-size: clamp(1.75rem, 5vw, 2.5rem); line-height: 1.16; }
+.power-bank-wrap h2 { font-size: 1.55rem; }
+.power-bank-wrap footer { border-top: 1px solid #d5e4e0; margin-top: 1.5rem; padding-top: 1rem; }
+.power-bank-card { padding: clamp(.8rem, 4vw, 1.4rem); border: 1px solid #b8d3ce; border-radius: .65rem; background: #f7fbfa; }
+.power-bank-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem 1rem; }
+.power-bank-card label, .power-bank-card legend { font-weight: 600; }
+.power-bank-card input, .power-bank-card select { display: block; width: 100%; min-height: 44px; margin-top: .25rem; padding: .45rem; border: 1px solid #638480; border-radius: .3rem; background: #fff; color: #172a27; font-size: 1.07rem; font-weight: normal; }
+.power-bank-card fieldset { min-width: 0; margin: 0 0 1rem; padding: .8rem; border: 1px solid #b8d3ce; }
+.power-bank-card button { min-height: 44px; border: 0; border-radius: .3rem; background: #00695c; color: #fff; padding: .5rem 1.25rem; cursor: pointer; }
+.power-bank-card :focus-visible { outline: 3px solid #00695c; outline-offset: 3px; }
+.power-bank-card [aria-invalid="true"] { border-color: #a01825; }
+.power-bank-hint { margin-bottom: 0; color: #394e4a; }
+.power-bank-error { color: #921624; }
+.power-bank-error:empty { margin: 0; }
+.power-bank-result:not(:empty) { margin-top: 1rem; padding: .8rem; border-left: .3rem solid #00695c; background: #e3f2ee; font-size: clamp(1.15rem, 4vw, 1.4rem); font-weight: 600; white-space: pre-line; overflow-wrap: anywhere; }
+@media (max-width: 600px) { .power-bank-grid { grid-template-columns: 1fr; } }
+.power-bank-card [hidden] { display: none !important; }
+.power-bank-languages { display: flex; flex-wrap: wrap; gap: .4rem 1rem; margin-bottom: 1rem; }
+.power-bank-languages [aria-current="page"] { font-weight: 700; }
+.power-bank-card select, .power-bank-card input { box-sizing: border-box; }
+.power-bank-result { overflow-wrap: anywhere; }
+.power-bank-result:not(:empty) { font-size: 1rem; white-space: normal; }
+.power-bank-result dl { display: grid; grid-template-columns: 1fr auto; gap: .4rem .75rem; margin: 0; }
+.power-bank-result dd { margin: 0; text-align: end; }
+.power-bank-result dt:first-child, .power-bank-result dd:first-of-type { font-size: 1.15rem; }
+.power-bank-error:not(:empty) { margin: .75rem 0 0; }
